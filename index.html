@@ -6,9 +6,16 @@
 <title>Aditya Shinde | Product Manager</title>
 <meta name="description" content="Aditya Shinde is a product manager who built B2B climate-tech products at Karbunwise: an LCA platform, a CBAM compliance platform and an emission-factor matching engine.">
 <meta property="og:title" content="Aditya Shinde | Product Manager">
-<meta property="og:description" content="Product manager for B2B carbon-accounting products at Karbunwise. Doubled LCA revenue in 8 months, launched CBAM compliance from zero, rebuilt an ML engine from 45% to 83%.">
-<meta property="og:image" content="assets/ill/cup.webp">
+<meta property="og:description" content="Product manager for B2B carbon-accounting products at Karbunwise. Doubled LCA revenue in 8 months, launched CBAM compliance from zero to 5 paid clients in 2 months, rebuilt an ML engine from 45% to 83%.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aditya-s09.github.io/portfolio/">
+<meta property="og:image" content="https://aditya-s09.github.io/portfolio/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aditya Shinde, Product Manager: turns messy, data-heavy problems into B2B products">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebe2d0">
+<link rel="canonical" href="https://aditya-s09.github.io/portfolio/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +51,11 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;}
 a:hover{text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
 :focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:3px;}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;}
+p,li{text-wrap:pretty;}
+/* Gloock has no x-sign or plus: set them in the sans so they read at full weight */
+.sym{font-family:var(--sans);font-weight:500;font-size:.78em;margin-left:.04em;}
+/* external links: a small arrow, plus screen-reader text added by the script */
+a[target="_blank"]::after{content:"\2197";font-family:var(--sans);font-size:.8em;margin-left:.2em;text-decoration:none;display:inline-block;}
 
 .wrap{width:min(1080px,100% - 2.6rem);margin-inline:auto;position:relative;z-index:1;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
@@ -55,7 +67,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 .wordmark{font-family:var(--serif);font-size:1.28rem;text-decoration:none;margin-right:auto;}
 .topnav{display:flex;gap:1.5rem;align-items:center;}
 .topnav a:not(.btn){color:var(--soft);font-weight:500;font-size:.96rem;text-decoration:none;}
-.topnav a:not(.btn):hover{color:var(--ink);}
+.topnav a:not(.btn):hover,.topnav a[aria-current="true"]{color:var(--ink);}
+.topnav a[aria-current="true"]{text-decoration:underline;text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem/1 var(--sans);
   padding:.72rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);
   background:transparent;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;}
@@ -63,14 +76,23 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 .btn.solid{background:var(--ink);color:var(--paper);}
 .btn.solid:hover{background:var(--brown);border-color:var(--brown);}
 .btn.sm{padding:.56rem .9rem;font-size:.88rem;}
-@media (max-width:720px){.topnav a:not(.btn){display:none;}}
+@media (max-width:720px){
+  .top .wrap{gap:.8rem;}
+  .wordmark{font-size:1.12rem;}
+  .topnav{gap:.95rem;}
+  .topnav a.wide{display:none;}
+  .topnav a:not(.btn){font-size:.92rem;}
+}
 
 /* section scaffold */
 section{position:relative;}
-section[id]{scroll-margin-top:76px;}
+section[id],.win[id],.principle[id]{scroll-margin-top:76px;}
 .band{padding:clamp(2.6rem,5vw,4rem) 0;}
 .ill{position:absolute;pointer-events:none;user-select:none;z-index:0;opacity:.9;height:auto;}
 h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
+.hd-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.2rem;}
+.hd-row h2.hd{margin-bottom:.4rem;}
+.hd-row .ill{position:static;flex:none;width:clamp(9rem,15vw,14rem);}
 .divider{width:min(1080px,100% - 2.6rem);margin:0 auto;height:1px;background:var(--rule);position:relative;z-index:1;}
 
 /* hero */
@@ -81,20 +103,17 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
   max-width:20ch;margin-top:1.1rem;}
 .hero .lede{margin-top:1.1rem;max-width:40ch;font-size:1.06rem;color:var(--ink);}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem;}
-.portrait{position:relative;}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:2px;
-  filter:sepia(.22) saturate(.8) contrast(1.03);
-  box-shadow:0 1px 0 rgba(0,0,0,.05),0 20px 44px -16px rgba(36,29,24,.4);}
-.portrait figcaption{margin-top:.8rem;font-size:.88rem;color:var(--soft);display:flex;align-items:center;gap:.5rem;}
-.portrait figcaption::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--cherry);flex:none;}
-.portrait .cupart{position:absolute;width:62%;left:-42%;top:50%;opacity:.95;}
 
 /* metric band */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:clamp(2rem,4vw,2.8rem);}
-.metric{border-top:2px solid var(--ink);padding-top:.9rem;}
+.metric{border-top:2px solid var(--ink);padding-top:.9rem;text-decoration:none;color:var(--ink);display:block;}
+.metric:hover{border-top-color:var(--cherry);}
+.metric:hover > span{color:var(--ink);}
 .metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);
   display:block;line-height:1;letter-spacing:-.01em;}
-.metric span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--soft);line-height:1.35;}
+.metric > span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--soft);line-height:1.35;}
+/* visible cue that each number jumps to its story */
+.metric > span::after{content:"\00a0\2193";color:var(--cherry);font-weight:600;}
 @media (max-width:720px){.metrics{grid-template-columns:1fr 1fr;gap:1.3rem 1.1rem;}}
 
 /* about */
@@ -108,14 +127,15 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 /* karbunwise */
 .kw-top{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-items:end;margin-bottom:.4rem;}
 .kw-top h3{font-size:clamp(1.7rem,3vw,2.3rem);}
+.kw-top h3 .t{font-family:var(--sans);font-size:1rem;color:var(--soft);letter-spacing:0;white-space:nowrap;}
 .kw-top .meta{font-weight:600;color:var(--brown);margin-top:.4rem;}
-.kw-top p{color:var(--ink);font-size:1.02rem;}
+.kw-top p{color:var(--ink);font-size:1.02rem;max-width:66ch;}
 .wins{margin-top:1.8rem;border-top:2px solid var(--ink);}
 .win{display:grid;grid-template-columns:clamp(6.5rem,13vw,9rem) 1fr;gap:1.6rem;
   padding:1.3rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
 .win .fig{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1;white-space:nowrap;}
-.win .fig small{display:block;font-family:var(--sans);font-weight:600;font-size:.7rem;color:var(--cherry);margin-top:.35rem;letter-spacing:.02em;}
-.win h4{font-size:1.2rem;margin-bottom:.35rem;}
+.win .fig small{display:block;white-space:normal;font-family:var(--sans);font-weight:600;font-size:.78rem;color:var(--cherry);margin-top:.4rem;letter-spacing:.03em;}
+.win h3{font-size:1.2rem;margin-bottom:.35rem;}
 .win p{font-size:.98rem;color:var(--soft);max-width:62ch;}
 @media (max-width:620px){.win{grid-template-columns:1fr;gap:.45rem;}}
 
@@ -127,21 +147,28 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 .plate{padding:.3rem;min-height:160px;display:flex;align-items:center;justify-content:center;}
 .plate img{width:auto;max-width:94%;max-height:168px;mix-blend-mode:multiply;}
 .sketch .cap{margin-top:.6rem;font-size:.84rem;color:var(--soft);font-style:italic;}
-.case h3{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:.7rem;}
+.case .k{font-size:.84rem;color:var(--brown);font-weight:600;margin-bottom:.45rem;}
+.case h3{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:.6rem;}
+.case .r{font-family:var(--serif);font-size:1.18rem;line-height:1.32;max-width:52ch;margin-bottom:1rem;}
+.case .r mark{background:transparent;color:var(--cherry);font-style:italic;}
 .case .body{font-size:1rem;color:var(--ink);max-width:66ch;}
+.case .body + .body{margin-top:.75rem;}
 .case .body b{font-weight:600;}
-.case .out{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule);
-  display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;align-items:baseline;}
-.case .out .r{font-family:var(--serif);font-size:1.04rem;line-height:1.3;flex:1 1 20rem;}
-.case .out .r mark{background:transparent;color:var(--cherry);font-style:italic;}
+.case .out{margin-top:1rem;}
 .case .out a{font-weight:600;font-size:.94rem;white-space:nowrap;}
-@media (max-width:720px){.case{grid-template-columns:1fr;}.sketch{position:static;max-width:260px;}}
+@media (max-width:720px){
+  /* phones: title and result first, the drawing follows as a small closing vignette */
+  .case{display:flex;flex-direction:column;gap:1.1rem;}
+  .sketch{position:static;order:2;max-width:150px;}
+  .plate{min-height:0;justify-content:flex-start;}
+  .plate img{max-height:110px;}
+}
 
 /* more work */
 .more{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
 .more .m{padding-top:1rem;border-top:1px solid var(--ink);}
 .more .m .k{font-size:.84rem;color:var(--brown);font-weight:600;margin-bottom:.4rem;}
-.more .m h4{font-size:1.3rem;margin-bottom:.4rem;}
+.more .m h3{font-size:1.3rem;margin-bottom:.4rem;}
 .more .m p{font-size:.95rem;color:var(--soft);}
 .more .m a{display:inline-block;margin-top:.5rem;font-weight:600;font-size:.92rem;}
 @media (max-width:760px){.more{grid-template-columns:1fr;gap:1.6rem;}}
@@ -151,7 +178,7 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 .job{display:grid;grid-template-columns:clamp(8rem,15vw,11rem) 1fr;gap:1.6rem;
   padding:1.4rem 0;border-bottom:1px solid var(--rule);}
 .job .when{color:var(--soft);font-size:.9rem;}
-.job h4{font-size:1.3rem;}
+.job h3{font-size:1.3rem;}
 .job .role{color:var(--brown);font-weight:600;font-size:.95rem;margin:.15rem 0 .5rem;}
 .job p{font-size:.98rem;color:var(--soft);max-width:66ch;}
 @media (max-width:620px){.job{grid-template-columns:1fr;gap:.4rem;}}
@@ -168,8 +195,9 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 .certs h3{font-size:1.4rem;margin-bottom:1rem;}
 .certs ul{display:flex;flex-wrap:wrap;gap:.6rem;}
 .certs li{border:1px solid var(--rule);border-radius:999px;padding:.5rem 1rem;font-size:.92rem;background:var(--card);}
-.certs li a{font-weight:600;text-decoration:none;}
-.certs li a:hover{text-decoration:underline;text-decoration-color:var(--cherry);}
+.certs li.lnk{border-color:var(--ink);}
+.certs li a{font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);}
+.certs li a:hover{text-decoration-color:var(--cherry);}
 @media (max-width:680px){.bg-grid{grid-template-columns:1fr;gap:1.8rem;}}
 
 /* contact */
@@ -180,17 +208,16 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 .mail button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;
   border-bottom:2px solid var(--cherry);}
 .mail button:hover{color:var(--cherry);}
-.copied{margin-left:.7rem;font-size:.9rem;color:var(--brown);font-weight:600;}
+.copied{display:inline-block;margin-left:.7rem;font-size:.9rem;color:var(--brown);font-weight:600;}
+.copied.err{color:var(--cherry);}
 .links{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.65rem;}
 .foot{margin-top:3.2rem;padding-top:1.2rem;border-top:1px solid var(--rule);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--soft);font-size:.84rem;}
 
 @media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;}
-  .portrait{max-width:300px;order:-1;}
-  .portrait .cupart{width:55%;left:-36%;}
   .kw-top{grid-template-columns:1fr;}
-  .ill{opacity:.6;}
+  /* below 860px the margin drawings would sit on top of the text */
+  .ill{display:none;}
 }
 </style>
 </head>
@@ -201,8 +228,9 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     <a class="wordmark" href="#top">Aditya Shinde</a>
     <nav class="topnav" aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#cases">Case studies</a>
-      <a href="#about">About</a>
+      <a class="wide" href="#cases">Case studies</a>
+      <a class="wide" href="#about">About</a>
+      <a href="#contact">Contact</a>
       <a class="btn sm solid" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
@@ -212,7 +240,7 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- HERO -->
   <section class="hero">
-    <img class="ill" src="assets/ill/cup.webp" alt="" width="720" height="537" style="width:clamp(9rem,17vw,16rem);right:4%;top:22%;" loading="lazy">
+    <img class="ill" src="assets/ill/cup.webp" alt="" width="720" height="537" style="width:clamp(9rem,17vw,16rem);right:4%;top:22%;" fetchpriority="low">
     <div class="wrap">
       <div class="herotext">
         <h1>Aditya Shinde</h1>
@@ -227,26 +255,10 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     </div>
     <div class="wrap">
       <div class="metrics">
-        <div class="metric"><b>2&times;</b><span>LCA platform revenue in 8 months</span></div>
-        <div class="metric"><b>45&rarr;83%</b><span>ML match accuracy, rebuilt from scratch</span></div>
-        <div class="metric"><b>0&rarr;3</b><span>Live clients on a new product from zero</span></div>
-        <div class="metric"><b>100+</b><span>Buyer interviews turned into roadmap</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ABOUT -->
-  <section class="band" id="about">
-    <img class="ill" src="assets/ill/branch.webp" alt="" width="668" height="720" style="width:clamp(8rem,13vw,13rem);right:1%;top:12%;" loading="lazy">
-    <div class="wrap">
-      <h2 class="hd">How I work</h2>
-      <p class="about-lede">I judge a launch by what it changed. Revenue, accuracy, time saved and new leads. Every number here has work behind it.</p>
-      <div class="principles">
-        <div class="principle"><h3>Start with the customer</h3><p>My best launches began as conversations. Stakeholder interviews at RN Architects and 100+ buyer chats at industry events for Karbunwise.</p></div>
-        <div class="principle"><h3>Read the data myself</h3><p>An ML background means I can scope technical work with engineers, question a model's output and rebuild it when it is not good enough.</p></div>
-        <div class="principle"><h3>Ship, then measure</h3><p>I would rather put a rough version in front of real users and watch what happens than polish something nobody has touched.</p></div>
+        <a class="metric" href="#win-lca"><b>2<span class="sym">&times;</span></b><span>LCA platform revenue in 8 months</span></a>
+        <a class="metric" href="#win-engine"><b>45&rarr;83%</b><span>ML match accuracy, rebuilt from scratch</span></a>
+        <a class="metric" href="#win-cbam"><b>0&rarr;5</b><span>Paid clients on a product launched in 2 months</span></a>
+        <a class="metric" href="#principle-customer"><b>100<span class="sym">+</span></b><span>Buyer interviews turned into roadmap</span></a>
       </div>
     </div>
   </section>
@@ -260,20 +272,20 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
       <h2 class="hd">At Karbunwise</h2>
       <div class="kw-top">
         <div>
-          <h3>Product Manager</h3>
-          <p class="meta">Founder's Associate · Aug 2025 &ndash; Oct 2026 · Hyderabad</p>
+          <h3>Product Manager <span class="t">(Founder's Associate)</span></h3>
+          <p class="meta">Aug 2025 &ndash; Oct 2026 · Hyderabad</p>
         </div>
-        <p>A climate-tech startup that helps companies measure their carbon footprint. I owned discovery, the roadmap and go-to-market across two products and rebuilt a third's ML core, working with a team of five engineers.</p>
+        <p>A climate-tech startup that helps companies measure their carbon footprint. I owned discovery, the roadmap and go-to-market across two products, a life-cycle assessment (LCA) platform and a compliance platform for CBAM, the EU's carbon border tax, and rebuilt a third's ML core, working with a team of five engineers.</p>
       </div>
       <div class="wins">
-        <div class="win"><div class="fig">2&times;<small>REVENUE IN 8 MONTHS</small></div>
-          <div><h4>Revamped the LCA platform</h4><p>Clients kept hitting calculation errors on a fragile, patched codebase. I led an end-to-end rebuild as PM, owning discovery, PRD, roadmap and go-to-market. The complaints stopped and enterprise clients signed in the UAE, India and the UK.</p></div></div>
-        <div class="win"><div class="fig">0&rarr;3<small>LIVE CLIENTS</small></div>
-          <div><h4>Launched a CBAM compliance platform from zero</h4><p>I surfaced an EU carbon-border compliance need with manufacturers at GreenCo, sized the market, benchmarked incumbents and shipped it. Live with three clients, two manufacturers and one consultancy, with two more on trial.</p></div></div>
-        <div class="win"><div class="fig">45&rarr;83%<small>MATCH ACCURACY</small></div>
-          <div><h4>Rebuilt the emission-factor engine</h4><p>I reworked the semantic engine that maps client materials to emission factors, validated against 70k+ expert-mapped entries. Onboarding dropped from four days of manual work to under one.</p></div></div>
-        <div class="win"><div class="fig">+19%<small>ACTIVE USERS</small></div>
-          <div><h4>Opened the first inbound channel</h4><p>I built seven self-serve calculators, the company's first inbound motion on a previously outbound-only funnel. Three to five demo requests a month and a 19% lift in active site users.</p></div></div>
+        <div class="win" id="win-lca"><div class="fig">2<span class="sym">&times;</span><small>REVENUE IN 8 MONTHS</small></div>
+          <div><h3>Revamped the LCA platform</h3><p>Clients kept hitting calculation errors on a fragile, patched codebase. I led an end-to-end rebuild as PM, owning discovery, PRD, roadmap and go-to-market. I deferred plugin integrations to put calculation accuracy and trust in the numbers first. The complaints stopped, revenue doubled in 8 months with 100% client retention, and enterprise clients signed in the UAE, India and the&nbsp;UK.</p></div></div>
+        <div class="win" id="win-cbam"><div class="fig">0&rarr;5<small>PAID CLIENTS</small></div>
+          <div><h3>Launched a CBAM compliance platform from zero in two months</h3><p>I surfaced an EU carbon-border compliance need with manufacturers at GreenCo, an industry event, sized the market and benchmarked incumbents. Demand was rising, so I paused predictive analytics to ship in two months. Paid enterprise clients signed within a month of launch, and it now has five paid clients, including an existing LCA client who bought it as a&nbsp;cross-sell.</p></div></div>
+        <div class="win" id="win-engine"><div class="fig">45&rarr;83%<small>MATCH ACCURACY</small></div>
+          <div><h3>Rebuilt the emission-factor engine</h3><p>Emission factors are the published values that turn a material or activity into its carbon footprint. I reworked the semantic engine that maps client materials to them. Instead of relying on a raw LLM API alone, we built our own domain knowledge base to ground the model in the nuances of emission data. Accuracy was validated against 70k+ expert-mapped entries. Onboarding dropped from four days of manual work to under&nbsp;one.</p></div></div>
+        <div class="win" id="win-inbound"><div class="fig">+19%<small>ACTIVE USERS</small></div>
+          <div><h3>Opened the first inbound channel</h3><p>I built seven self-serve calculators, the company's first inbound motion on a previously outbound-only funnel. It went from zero to three to five qualified demos a month, with a 19% lift in active site&nbsp;users.</p></div></div>
       </div>
     </div>
   </section>
@@ -291,9 +303,12 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           <figcaption class="cap">From factory floor to freight</figcaption>
         </figure>
         <div>
+          <p class="k">Product concept · MVP scope</p>
           <h3>Cross-border procurement platform</h3>
-          <p class="body">US importers source from India over spreadsheets, email and WhatsApp, with no audit trail and no view of the factory floor. A static purchase order never matches production, so one missing customs document can hold a whole shipment. I mapped the journey in five stages and found the white space nobody owns: Flexport runs logistics, Alibaba runs discovery, the big ERPs run finance, but the middle from PO to shipment is empty. I scoped an MVP for that middle: shared PO collaboration, milestone updates with photo proof, an auditable change history and a customs-doc checklist that hands straight to the freight forwarder.</p>
-          <div class="out"><span class="r">A competitive teardown of <mark>Flexport, Alibaba and Coupa</mark>, a five-stage journey map and a prioritised MVP.</span><a href="https://aditya-s09.github.io/Procurement_SaaS/" target="_blank" rel="noopener">Read the full case study</a></div>
+          <p class="r">A competitive teardown of <mark>Flexport, Alibaba and Coupa</mark>, a five-stage journey map and a prioritised MVP.</p>
+          <p class="body">US importers source from India over spreadsheets, email and WhatsApp, with no audit trail and no view of the factory floor. A static purchase order never matches production, so one missing customs document can hold a whole shipment.</p>
+          <p class="body">I mapped the journey in five stages and found the white space nobody owns: Flexport runs logistics, Alibaba runs discovery, the big ERPs run finance, but the middle from PO to shipment is empty. I scoped an MVP for that middle: shared PO collaboration, milestone updates with photo proof, an auditable change history and a customs-doc checklist that hands straight to the freight forwarder.</p>
+          <p class="out"><a href="https://aditya-s09.github.io/Procurement_SaaS/" target="_blank" rel="noopener">Read the full case study</a></p>
         </div>
       </article>
 
@@ -303,9 +318,12 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           <figcaption class="cap">Savings that grow</figcaption>
         </figure>
         <div>
+          <p class="k">Product strategy · PRD</p>
           <h3>Unnati, savings for rural women</h3>
-          <p class="body">Rural women are India's largest untapped savings market, but literacy, trust and access keep them out, and their income is irregular. A screen-first app would not land, because trust in a village is carried by people and not interfaces. So I designed Unnati as phygital: digital rails with a human front door. A voice-first app in the local language, goal-based savings jars, &#8377;20-a-day UPI AutoPay and digital gold, onboarded by local Sakhi agents, with kirana stores as the cash-in and cash-out points.</p>
-          <div class="out"><span class="r">A full PRD with a go-to-market built on <mark>Self-Help-Group networks</mark> and a phased roadmap to micro-credit.</span><a href="https://aditya-s09.github.io/Unnati/" target="_blank" rel="noopener">Read the full strategy</a></div>
+          <p class="r">A full PRD with a go-to-market built on <mark>Self-Help-Group networks</mark> and a phased roadmap to micro-credit.</p>
+          <p class="body">Rural women are India's largest untapped savings market, but literacy, trust and access keep them out, and their income is irregular. A screen-first app would not land, because trust in a village is carried by people and not interfaces.</p>
+          <p class="body">So I designed Unnati as phygital: digital rails with a human front door. A voice-first app in the local language, goal-based savings jars, &#8377;20-a-day UPI AutoPay and digital gold, onboarded by local Sakhi agents, with kirana stores as the cash-in and cash-out points.</p>
+          <p class="out"><a href="https://aditya-s09.github.io/Unnati/" target="_blank" rel="noopener">Read the full strategy</a></p>
         </div>
       </article>
 
@@ -315,9 +333,12 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           <figcaption class="cap">Daily moves, hidden in the month</figcaption>
         </figure>
         <div>
+          <p class="k">Research paper · SSRN</p>
           <h3>Daily risk from monthly marks</h3>
-          <p class="body">Illiquid portfolios are marked once a month, which hides how violently they move day to day and understates the tail risk that regulators and investors watch. That daily structure turns out to be reconstructable, because it leaves a signature in the monthly marks once you model the hierarchy and the correlations together. I built a three-stage, hierarchy-constrained diffusion model with cross-asset attention on NIFTY50 equities, benchmarked against Denton, Brownian-Bridge and GARCH(1,1).</p>
-          <div class="out"><span class="r">Monthly marks understate tail risk by <mark>33%</mark>. The model cut drawdown error 69% and correlation error 56%.</span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372438" target="_blank" rel="noopener">Read on SSRN</a></div>
+          <p class="r">Monthly marks understate tail risk by <mark>33%</mark>. The model cut drawdown error 69% and correlation error 56%.</p>
+          <p class="body">Illiquid portfolios are marked once a month, which hides how violently they move day to day and understates the tail risk that regulators and investors watch. That daily structure turns out to be reconstructable, because it leaves a signature in the monthly marks once you model the hierarchy and the correlations together.</p>
+          <p class="body">I built a three-stage, hierarchy-constrained diffusion model with cross-asset attention on NIFTY50 equities, benchmarked against Denton, Brownian-Bridge and GARCH(1,1).</p>
+          <p class="out"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372438" target="_blank" rel="noopener">Read on SSRN</a></p>
         </div>
       </article>
 
@@ -327,16 +348,35 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           <figcaption class="cap">Every order, checked at the door</figcaption>
         </figure>
         <div>
+          <p class="k">Problem analysis · Medium article</p>
           <h3>Quick commerce's quality crisis</h3>
-          <p class="body">As ten-minute delivery scaled, quality complaints surged, wrong items, damaged goods and expired stock, putting a fast-growing market's trust and roughly &#8377;5,000 Cr of revenue at risk. It reads like a warehouse problem but it is really a workflow one: returns are a dead end instead of a signal, and the app never asks the right question at the right moment. I proposed three fixes the support, QC and app teams could ship: refund triage that routes by failure type, a dark-store QC checkpoint before dispatch and app-side design that catches defects at the door rather than the doorstep.</p>
-          <div class="out"><span class="r">A root-cause breakdown and three <mark>workflow redesigns</mark> three teams could ship.</span><a href="https://medium.com/@adityashinde2036/the-5-000-cr-question-can-quick-commerce-fix-its-quality-crisis-before-its-too-late-a93e7e110f05" target="_blank" rel="noopener">Read the article</a></div>
+          <p class="r">A root-cause breakdown and three <mark>workflow redesigns</mark> three teams could ship.</p>
+          <p class="body">As ten-minute delivery scaled, quality complaints surged, wrong items, damaged goods and expired stock, putting a fast-growing market's trust and roughly &#8377;5,000 Cr of revenue at risk. It reads like a warehouse problem but it is really a workflow one: returns are a dead end instead of a signal, and the app never asks the right question at the right moment.</p>
+          <p class="body">I proposed three fixes the support, QC and app teams could ship: refund triage that routes by failure type, a dark-store QC checkpoint before dispatch and app-side design that catches defects at the door rather than the doorstep.</p>
+          <p class="out"><a href="https://medium.com/@adityashinde2036/the-5-000-cr-question-can-quick-commerce-fix-its-quality-crisis-before-its-too-late-a93e7e110f05" target="_blank" rel="noopener">Read the article</a></p>
         </div>
       </article>
 
       <div class="more">
-        <div class="m"><p class="k">Platform concept</p><h4>DevNexus</h4><p>One living profile for student developers, pulling live stats from GitHub, LeetCode and more so recruiters see progress and not just a resume.</p></div>
-        <div class="m"><p class="k">Analytics, +15% revenue</p><h4>Campus cafe study</h4><p>Surveys, interviews and inferential statistics to find where a campus cafe leaked money. The changes that followed lifted revenue 15%.</p><a href="https://github.com/Aditya-S09/BDM_Project/blob/main/Performance_Analysis.pdf" target="_blank" rel="noopener">Read the report</a></div>
-        <div class="m"><p class="k">Registered design, YUKTI finalist</p><h4>Coinic</h4><p>An investment-awareness product, shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian design No. 396590-001.</p></div>
+        <div class="m"><p class="k">Platform concept</p><h3>DevNexus</h3><p>One living profile for student developers, pulling live stats from GitHub, LeetCode and more so recruiters see progress and not just a resume.</p></div>
+        <div class="m"><p class="k">Analytics, +15% revenue</p><h3>Campus cafe study</h3><p>Surveys, interviews and inferential statistics to find where a campus cafe leaked money. The changes that followed lifted revenue 15%.</p><a href="https://github.com/Aditya-S09/BDM_Project/blob/main/Performance_Analysis.pdf" target="_blank" rel="noopener">Read the report</a></div>
+        <div class="m"><p class="k">Registered design, YUKTI finalist</p><h3>Coinic</h3><p>An investment-awareness product, shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian design No.&nbsp;396590-001.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="band" id="about">
+    <img class="ill" src="assets/ill/branch.webp" alt="" width="668" height="720" style="width:clamp(8rem,13vw,13rem);right:1%;top:12%;" loading="lazy">
+    <div class="wrap">
+      <h2 class="hd">How I work</h2>
+      <p class="about-lede">I judge a launch by what it changed. Revenue, accuracy, time saved and new leads. Every number here has work behind it.</p>
+      <div class="principles">
+        <div class="principle" id="principle-customer"><h3>Start with the customer</h3><p>My best launches began as conversations. Stakeholder interviews at RN Architects and 100+ buyer chats at industry events for Karbunwise.</p></div>
+        <div class="principle"><h3>Read the data myself</h3><p>An ML background means I can scope technical work with engineers, question a model's output and rebuild it when it is not good enough, as I did with the emission-factor engine.</p></div>
+        <div class="principle"><h3>Ship, then measure</h3><p>I would rather put a rough version in front of real users and watch what happens than polish something nobody has touched. That is why CBAM shipped in two months while predictive analytics waited.</p></div>
       </div>
     </div>
   </section>
@@ -345,16 +385,18 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- EARLIER -->
   <section class="band" id="earlier">
-    <img class="ill" src="assets/ill/scoop.webp" alt="" width="720" height="307" style="width:clamp(11rem,18vw,17rem);right:3%;top:8%;" loading="lazy">
     <div class="wrap">
-      <h2 class="hd">Before product</h2>
+      <div class="hd-row">
+        <h2 class="hd">Before product</h2>
+        <img class="ill" src="assets/ill/scoop.webp" alt="" width="720" height="307" loading="lazy">
+      </div>
       <div class="jobs">
         <div class="job"><div class="when">Jul 2024 &ndash; Jul 2025</div>
-          <div><h4>RN Architects</h4><p class="role">AI Engineer, remote</p><p>Found through stakeholder interviews that cost estimation was the top client pain, then built a forecasting model 20% more accurate than manual estimates, which cut change-order disputes. Ran the buy-vs-build analysis on AI design tools and built a lightweight CRM from zero.</p></div></div>
+          <div><h3>RN Architects</h3><p class="role">AI Engineer, remote</p><p>Found through stakeholder interviews that cost estimation was the top client pain, then built a forecasting model 20% more accurate than manual estimates, which cut change-order disputes. Ran the buy-vs-build analysis on AI design tools and built a lightweight CRM from zero that the company adopted as its in-house client-tracking system.</p></div></div>
         <div class="job"><div class="when">Dec 2023 &ndash; Apr 2024</div>
-          <div><h4>Ignitus</h4><p class="role">Machine Learning Intern, USA remote</p><p>Shipped a client-segmentation classifier at 88.5% accuracy (F1 0.84) after diagnosing and fixing a severe class-imbalance bottleneck with SMOTE and threshold tuning.</p></div></div>
+          <div><h3>Ignitus</h3><p class="role">Machine Learning Intern, USA remote</p><p>Shipped a client-segmentation classifier at 88.5% accuracy (F1 0.84) after diagnosing and fixing a severe class-imbalance bottleneck with SMOTE and threshold tuning.</p></div></div>
         <div class="job"><div class="when">Dec 2023 &ndash; Apr 2024</div>
-          <div><h4>IIITDM Kurnool</h4><p class="role">In-house AI Intern, concurrent</p><p>Our remote campus had no round-the-clock medical help, so our team built and deployed a medical-assistant chatbot on a fine-tuned open-source model (Mistral-7B, LoRA). It ran on the institute intranet with no internet at all, so it worked fully offline and kept health queries on campus.</p></div></div>
+          <div><h3>IIITDM Kurnool</h3><p class="role">In-house AI Intern, concurrent</p><p>Our remote campus had no round-the-clock medical help, so our team built and deployed a medical-assistant chatbot on a fine-tuned open-source model (Mistral-7B, LoRA). It ran on the institute intranet with no internet at all, so it worked fully offline and kept health queries on&nbsp;campus.</p></div></div>
       </div>
     </div>
   </section>
@@ -380,16 +422,16 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           <ul>
             <li><b>Founder, EnB Cell IIITDM Kurnool</b><span>Grew it from zero to 500+ students and seeded the institute's first incubation centre. Represented it at the Global E-Summit 2023, IIT Kharagpur</span></li>
             <li><b>Founder, Yugaantar NGO</b><span>1,000+ trees planted with the District Collector, 950+ pilgrims served and &#8377;85K+ raised</span></li>
-            <li><b>Registered design, Indian Patent Office</b><span>AI-Enabled Device for Stock Market Analysis, No. 396590-001</span></li>
+            <li><b>Registered design, Indian Patent Office</b><span>AI-Enabled Device for Stock Market Analysis, No.&nbsp;396590-001</span></li>
           </ul>
         </div>
         <div class="certs">
           <h3>Certifications and programs</h3>
           <ul>
-            <li><a href="https://www.credly.com/badges/3abb8181-cceb-4701-a66b-aaedd8c44970/public_url" target="_blank" rel="noopener">McKinsey.org Forward Program</a></li>
+            <li class="lnk"><a href="https://www.credly.com/badges/3abb8181-cceb-4701-a66b-aaedd8c44970/public_url" target="_blank" rel="noopener">McKinsey.org Forward Program</a></li>
             <li>Amazon ML Summer School 2023</li>
-            <li><a href="https://www.credly.com/users/aditya_shinde/badges/credly" target="_blank" rel="noopener">Google Cloud skill badges</a></li>
-            <li><a href="https://www.coursera.org/account/accomplishments/verify/N98EXXOZINGY" target="_blank" rel="noopener">Google: Foundations of Project Management</a></li>
+            <li class="lnk"><a href="https://www.credly.com/users/aditya_shinde/badges/credly" target="_blank" rel="noopener">Google Cloud skill badges</a></li>
+            <li class="lnk"><a href="https://www.coursera.org/account/accomplishments/verify/N98EXXOZINGY" target="_blank" rel="noopener">Google: Foundations of Project Management</a></li>
             <li>DeepLearning.AI: Supervised Machine Learning</li>
           </ul>
         </div>
@@ -406,7 +448,7 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     <div class="wrap">
       <h2>Let's talk.</h2>
       <p class="lede">I am looking for a product role on a team that ships. If you are building something data-heavy I would love to hear about it. If you are in Pune the coffee is on me.</p>
-      <p class="mail"><button type="button" id="copy">adityashinde2070@gmail.com</button><span class="copied" id="copied" aria-live="polite"></span></p>
+      <p class="mail"><button type="button" id="copy" aria-describedby="copied"><span id="addr">adityashinde2070@gmail.com</span></button><span class="copied" id="copied" aria-live="polite"></span></p>
       <div class="links">
         <a class="btn" href="mailto:adityashinde2070@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/aditya-shinde-271700205/" target="_blank" rel="noopener">LinkedIn</a>
@@ -414,7 +456,7 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
         <a class="btn" href="https://medium.com/@adityashinde2036" target="_blank" rel="noopener">Medium</a>
         <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <div class="foot"><span>&copy; 2026 Aditya Shinde</span><span>Pune, India</span></div>
+      <footer class="foot"><span>&copy; 2026 Aditya Shinde</span><span>Pune, India</span></footer>
     </div>
   </section>
 
@@ -422,12 +464,52 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
 <script>
 (function(){
-  var btn=document.getElementById('copy'),out=document.getElementById('copied');
+  // Copy email: only say "Copied" when it really copied; otherwise select the address so it can be copied by hand.
+  var btn=document.getElementById('copy'),out=document.getElementById('copied'),addr=document.getElementById('addr');
+  var timer;
+  function say(msg,isErr){
+    clearTimeout(timer);out.textContent=msg;out.classList.toggle('err',!!isErr);
+    if(!isErr){timer=setTimeout(function(){out.textContent='';},2200);}
+  }
+  function selectAddr(){
+    var sel=window.getSelection(),range=document.createRange();
+    range.selectNodeContents(addr);sel.removeAllRanges();sel.addRange(range);
+  }
+  function fail(){
+    selectAddr();
+    var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+    say('Couldn’t copy. It’s selected: press '+(mac?'⌘':'Ctrl')+'+C.',true);
+  }
   if(btn){btn.addEventListener('click',function(){
-    var t='adityashinde2070@gmail.com';
-    var done=function(){out.textContent='Copied';setTimeout(function(){out.textContent='';},1800);};
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done);}else{done();}
+    var t=addr.textContent.trim();
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){say('Copied');},fail);
+    }else{fail();}
   });}
+
+  // Links that open a new tab say so to screen readers.
+  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+    var s=document.createElement('span');s.className='sr-only';s.textContent=' (opens in a new tab)';a.appendChild(s);
+  });
+
+  // Mark the nav link for the section in view; clear it in sections the nav doesn't list.
+  var navLinks=[].slice.call(document.querySelectorAll('.topnav a[href^="#"]'));
+  var targets=navLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var line=window.innerHeight*0.35,current=-1;
+    targets.forEach(function(el,i){
+      if(!el)return;var r=el.getBoundingClientRect();
+      if(r.top<=line&&r.bottom>line)current=i;
+    });
+    // at the very bottom the last section may never reach the line
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)current=navLinks.length-1;
+    navLinks.forEach(function(a,i){if(i===current)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);
+  update();
 })();
 </script>
 </body>
