@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launching a 0-to-1 CBAM Compliance Platform | Aditya Shinde</title>
+<meta name="description" content="How Aditya Shinde took Karbunwise's EU/UK CBAM compliance platform from field discovery across 100+ conversations to a live MVP in 2 months and 5 paid clients across aluminium, steel and consulting in 4 months.">
+<meta name="theme-color" content="#ebe2d0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#ebe2d0;
+  --paper-deep:#e2d6c0;
+  --ink:#241d18;
+  --soft:#5f5348;
+  --rule:rgba(36,29,24,.22);
+  --rule-soft:rgba(36,29,24,.12);
+  --brown:#6a4128;
+  --cherry:#9f3a2b;
+  --serif:"Gloock","Bodoni 72","Didot",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:1.05rem;line-height:1.64;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.22  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+::selection{background:var(--ink);color:var(--paper);}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;}
+ul,ol{padding:0;list-style:none;}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;}
+a:hover{text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:3px;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;}
+p,li{text-wrap:pretty;}
+.num{font-variant-numeric:tabular-nums;}
+.sym{font-family:var(--sans);font-weight:500;font-size:.78em;margin-left:.04em;}
+
+.wrap{width:min(1080px,100% - 2.6rem);margin-inline:auto;position:relative;z-index:1;}
+.divider{width:min(1080px,100% - 2.6rem);margin:0 auto;height:1px;background:var(--rule);position:relative;z-index:1;}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(235,226,208,.86);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-bottom:1px solid var(--rule-soft);}
+.top .wrap{display:flex;align-items:center;gap:1rem;height:62px;}
+.wordmark{font-family:var(--serif);font-size:1.28rem;text-decoration:none;margin-right:auto;}
+.topnav{display:flex;gap:1.5rem;align-items:center;}
+.topnav a:not(.btn){color:var(--soft);font-weight:500;font-size:.96rem;text-decoration:none;}
+.topnav a:not(.btn):hover{color:var(--ink);}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem/1 var(--sans);
+  padding:.72rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);
+  background:transparent;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn.solid{background:var(--ink);color:var(--paper);}
+.btn.solid:hover{background:var(--brown);border-color:var(--brown);}
+.btn.sm{padding:.56rem .9rem;font-size:.88rem;}
+@media (max-width:720px){
+  .wordmark{font-size:1.12rem;}
+  .topnav{gap:.9rem;}
+  .topnav a.wide{display:none;}
+  .topnav a:not(.btn){font-size:.92rem;}
+}
+
+/* opening spread */
+.hero{padding:clamp(2.4rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);}
+.crumb{display:inline-block;font-size:.9rem;font-weight:600;color:var(--brown);text-decoration:none;margin-bottom:1.6rem;}
+.crumb:hover{color:var(--cherry);}
+.hero h1{font-size:clamp(2.5rem,5.8vw,4.4rem);line-height:.98;letter-spacing:-.02em;max-width:17ch;}
+.standfirst{font-family:var(--serif);font-size:clamp(1.22rem,2.1vw,1.6rem);line-height:1.28;color:var(--ink);max-width:46ch;margin-top:1.3rem;}
+.colophon{margin-top:1.2rem;font-size:.93rem;color:var(--soft);}
+.colophon b{color:var(--ink);font-weight:600;}
+
+/* metric band */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:clamp(2.2rem,4vw,3rem);}
+.metric{border-top:2px solid var(--ink);padding-top:.9rem;}
+.metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.85rem,3.3vw,2.6rem);
+  display:block;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.metric span{display:block;margin-top:.5rem;font-size:.9rem;color:var(--soft);line-height:1.35;}
+@media (max-width:720px){.metrics{grid-template-columns:1fr 1fr;gap:1.3rem 1.1rem;}}
+
+/* asymmetrical editorial sections */
+.chapter{padding:clamp(2.6rem,5vw,3.8rem) 0;scroll-margin-top:76px;
+  display:grid;grid-template-columns:clamp(11rem,22vw,16.5rem) 1fr;gap:1.6rem clamp(2rem,4.5vw,4rem);align-items:start;}
+.chapter h2{font-size:clamp(1.55rem,2.7vw,2.05rem);line-height:1.12;}
+.chapter .side-note{margin-top:.7rem;font-size:.88rem;color:var(--soft);line-height:1.45;max-width:22ch;}
+.essay{max-width:64ch;}
+.essay p + p{margin-top:1.05rem;}
+.essay b{font-weight:600;}
+.essay em{font-style:italic;color:var(--cherry);}
+@media (max-width:820px){
+  .chapter{grid-template-columns:1fr;gap:1.1rem;}
+  .chapter .side-note{max-width:48ch;}
+}
+
+/* editorial two-column ledger */
+.ledger{margin-top:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;}
+.ledger-col{border-top:2px solid var(--ink);padding-top:1rem;}
+.ledger-col.muted{border-top:1px solid var(--rule);}
+.ledger-col .label{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brown);margin-bottom:.45rem;}
+.ledger-col.muted .label{color:var(--cherry);}
+.ledger-col h3{font-size:1.32rem;margin-bottom:.55rem;}
+.ledger-col p{font-size:.96rem;color:var(--soft);}
+.ledger-col ul{margin-top:.8rem;border-top:1px solid var(--rule-soft);}
+.ledger-col li{padding:.55rem 0;border-bottom:1px solid var(--rule-soft);font-size:.94rem;color:var(--ink);}
+@media (max-width:720px){.ledger{grid-template-columns:1fr;gap:1.8rem;}}
+
+/* typographic pipeline comparison */
+.pipeline{margin-top:2rem;border-top:2px solid var(--ink);}
+.track{display:grid;grid-template-columns:6.5rem 1fr;gap:1.4rem;padding:1.3rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.track-label{font-family:var(--serif);font-size:1.15rem;}
+.track.old .track-label{color:var(--cherry);}
+.chain{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem .6rem;font-size:.96rem;line-height:1.5;}
+.chain .node{font-weight:600;color:var(--ink);}
+.track.old .chain .node{color:var(--soft);font-weight:500;}
+.chain .sep{color:var(--cherry);font-weight:600;user-select:none;}
+.track .result{display:block;margin-top:.45rem;font-size:.9rem;color:var(--soft);}
+.track.old .result{color:var(--cherry);}
+@media (max-width:620px){.track{grid-template-columns:1fr;gap:.4rem;}}
+
+/* numbered build steps */
+.steps{margin-top:2.2rem;border-top:2px solid var(--ink);}
+.step{display:grid;grid-template-columns:3.2rem 1fr;gap:1.2rem;padding:1.25rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.step .n{font-family:var(--serif);font-size:1.55rem;color:var(--cherry);font-variant-numeric:tabular-nums;}
+.step h3{font-size:1.2rem;margin-bottom:.35rem;}
+.step p{font-size:.97rem;color:var(--soft);max-width:60ch;}
+
+/* book-style horizontal-rule tables */
+.specimen{margin-top:2.2rem;}
+.specimen-title{font-family:var(--serif);font-size:1.25rem;margin-bottom:.3rem;}
+.specimen-note{font-size:.88rem;color:var(--soft);margin-bottom:1rem;}
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:.94rem;min-width:520px;}
+th{text-align:left;font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--ink);}
+td{padding:.9rem 1rem .9rem 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink);}
+tr:last-child td{border-bottom:0;}
+.sample-id{font-weight:600;color:var(--ink);display:block;}
+.sample-ctx{font-size:.84rem;color:var(--soft);display:block;margin-top:.15rem;}
+
+/* closing */
+.closing{padding:clamp(2.8rem,5vw,4.2rem) 0 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;}
+.closing h2{font-size:clamp(1.9rem,3.8vw,2.8rem);max-width:16ch;}
+.closing p{margin-top:.6rem;color:var(--soft);max-width:44ch;}
+.closing .actions{display:flex;flex-wrap:wrap;gap:.65rem;}
+.foot{padding:1.2rem 0 2.4rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--soft);font-size:.84rem;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">Aditya Shinde</a>
+    <nav class="topnav" aria-label="Case study navigation">
+      <a href="../index.html#cases">&larr; Portfolio</a>
+      <a class="wide" href="#discovery">Discovery</a>
+      <a class="wide" href="#tradeoffs">Scope</a>
+      <a class="wide" href="#workflow">MVP</a>
+      <a class="wide" href="#gtm">Traction</a>
+      <a class="btn sm solid" href="../assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <a class="crumb" href="../index.html#work">&larr; Back to Karbunwise</a>
+      <h1>Launching a 0-to-1 CBAM compliance platform</h1>
+      <p class="standfirst">How field discovery across 100+ buyer conversations turned an opaque Excel-and-consultant bottleneck into a shipped EU and UK carbon-border product adopted by aluminium, steel and consulting clients.</p>
+      <p class="colophon"><b>Karbunwise</b> &middot; 0-to-1 B2B compliance launch &middot; NDA-safe product overview</p>
+
+      <div class="metrics">
+        <div class="metric"><b>100<span class="sym">+</span></b><span>Buyer and consultant interviews at GreenCo and ChemExpo</span></div>
+        <div class="metric"><b>2 mo</b><span>Concept to live MVP before quarterly filing deadlines</span></div>
+        <div class="metric"><b>&lt;1 mo</b><span>Launch to first paid client</span></div>
+        <div class="metric"><b>0&rarr;5</b><span>Paid clients in 4 months (aluminium, steel &amp; consulting)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="discovery">
+    <div>
+      <h2>The field signal</h2>
+      <p class="side-note">The opportunity came straight off two industry trade floors, not a brainstorming doc.</p>
+    </div>
+    <div class="essay">
+      <p>At <b>GreenCo</b> and <b>ChemExpo</b>, I spoke with more than 100 sustainability leaders, consultants and industrial manufacturers about upcoming regulations and day-to-day compliance pain. At GreenCo in particular, the same pattern surfaced across almost every conversation.</p>
+      <p>Sustainability consultants were getting flooded with enquiries from Indian exporters who needed Carbon Border Adjustment Mechanism (CBAM) reports to send to their EU and UK importers. Manufacturers were anxious about quarterly reporting rules, how to structure submissions and the caveats of falling back on EU default values.</p>
+      <p>Hardly any purpose-built software existed in the market. Because CBAM is a regulatory mandate rather than voluntary ESG reporting, every covered manufacturer exporting into the EU and UK has to file repeatedly. Demand would not fade after a single quarter.</p>
+
+      <div class="ledger">
+        <div class="ledger-col muted">
+          <p class="label">Consultant pain</p>
+          <h3>Drowning in manual Excel sheets</h3>
+          <p>Consultants were stitching together quarterly filings in fragile spreadsheets, absorbing sudden end-of-quarter surges from manufacturers with no repeatable calculation workflow.</p>
+        </div>
+        <div class="ledger-col muted">
+          <p class="label">Manufacturer pain</p>
+          <h3>Stuck with a black-box report</h3>
+          <p>Manufacturers handed raw plant data to consultants and received a finished report back. When EU or UK importers questioned a figure, the manufacturer could not explain how the number was derived.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="tradeoffs">
+    <div>
+      <h2>Scoping &amp; trade-offs</h2>
+      <p class="side-note">A closing reporting quarter forced a strict MoSCoW cut.</p>
+    </div>
+    <div class="essay">
+      <p>The black-box complaint shaped our core product thesis: the MVP could not just spit out a compliance file. It had to walk a manufacturer through a <b>fully transparent calculation flow</b> so they understood every single number in the report sent to their importer.</p>
+      <p>Timing mattered just as much as completeness. The reporting quarter was close to ending and exporters needed submissions ready immediately. Using the <b>MoSCoW framework</b>, we cut high-effort roadmap items so engineering could ship a working end-to-end compliance loop in two months.</p>
+
+      <div class="ledger">
+        <div class="ledger-col muted">
+          <p class="label">Deferred (Could / Won't in v1)</p>
+          <h3>Cut to hit the quarterly window</h3>
+          <ul>
+            <li>Predictive analytics and forward optimization modules.</li>
+            <li>Dedicated external supplier portal for third-party logins.</li>
+            <li>Secondary workflow extras that did not block an auditable quarterly filing.</li>
+          </ul>
+        </div>
+        <div class="ledger-col">
+          <p class="label">Shipped in 2 months (Must have)</p>
+          <h3>End-to-end transparent reporting</h3>
+          <ul>
+            <li>Automated CBAM eligibility screening across uploaded production BOMs.</li>
+            <li>Plant-accurate process-chain modeling with mass balance and throughput math.</li>
+            <li>Master emissions and 10-year EU CBAM cost dashboard tied to importer reports.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="workflow">
+    <div>
+      <h2>The shipped MVP</h2>
+      <p class="side-note">Four steps from raw factory BOMs to auditable emissions and 10-year cost exposure.</p>
+    </div>
+    <div class="essay">
+      <p>Because client screens are covered by NDA, here is the exact product workflow we shipped to replace offline spreadsheets with a transparent, plant-level model.</p>
+
+      <div class="pipeline" aria-label="Legacy process versus shipped CBAM workflow">
+        <div class="track old">
+          <div class="track-label">Before</div>
+          <div>
+            <div class="chain">
+              <span class="node">Raw factory files</span><span class="sep">&rarr;</span>
+              <span class="node">Offline consultant Excel</span><span class="sep">&rarr;</span>
+              <span class="node">Black-box PDF report</span>
+            </div>
+            <span class="result">Slow quarterly crunch &middot; manufacturers unable to defend numbers to EU/UK importers</span>
+          </div>
+        </div>
+        <div class="track">
+          <div class="track-label">Shipped</div>
+          <div>
+            <div class="chain">
+              <span class="node">Upload production data &amp; BOMs</span><span class="sep">&rarr;</span>
+              <span class="node">Auto-classify CBAM eligibility</span><span class="sep">&rarr;</span>
+              <span class="node">Model plant process chain</span><span class="sep">&rarr;</span>
+              <span class="node">Master dashboard &amp; report</span>
+            </div>
+            <span class="result">Full line-by-line traceability &middot; live EU certificate cost &amp; 10-year financial projection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <div>
+            <h3>Upload production data, BOMs and supplier details</h3>
+            <p>Users upload production volumes and Bills of Materials (BOMs) for each finished good, attaching supplier records to indicate which vendor provides each input material.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <div>
+            <h3>Auto-classify CBAM scope and apply fallback values</h3>
+            <p>Our classification algorithm automatically separates CBAM-eligible materials from non-eligible ones. For eligible inputs, the system pulls actual supplier emissions values if supplied and automatically falls back to official CBAM default values when supplier data is missing.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <div>
+            <h3>Mirror the factory's process chain</h3>
+            <p>Users build the exact process chain running inside their plant with all material inputs and outputs. The platform automatically calculates mass balance, throughput percentages and downstream emission allocations.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <div>
+            <h3>Inspect the master dashboard and generate importer reports</h3>
+            <p>Every finished product rolls up into a single master view showing exact emissions, data-source transparency and real financial exposure before export to importers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <h3 class="specimen-title">What manufacturers see on the master dashboard</h3>
+        <p class="specimen-note">Designed so teams can answer any importer audit question without calling a consultant.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32%;">Dashboard signal</th>
+                <th style="width:68%;">Decision it unlocks for the client</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="sample-id">Specific Embedded Emissions</span><span class="sample-ctx">Per finished product</span></td>
+                <td>Exact emissions intensity per produced good alongside the primary material and process drivers behind the total.</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">Default vs. supplier split</span><span class="sample-ctx">Data quality breakdown</span></td>
+                <td>Percentage contribution of official CBAM default values versus verified supplier values, showing exactly where collecting primary supplier data will lower reported emissions.</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">Live EU certificate cost</span><span class="sample-ctx">10-year financial outlook</span></td>
+                <td>Total CBAM cost impact per product calculated against live EU CBAM certificate rates, projected across the next 10 years so leadership can price exports and plan decarbonization.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="gtm">
+    <div>
+      <h2>Early traction &amp; role split</h2>
+      <p class="side-note">Commercial figures stay under NDA, so here is the exact acquisition path and what I personally owned.</p>
+    </div>
+    <div class="essay">
+      <p>Our first paid adoption came through a direct cross-sell. We introduced the CBAM product to an existing Karbunwise LCA client who operated as a sustainability consultancy. Because it solved the exact spreadsheet crunch they were facing with exporter clients, they signed on immediately.</p>
+      <p>From there, we ran demos for prospects we had met at GreenCo and ChemExpo, converting manufacturing clients in the <b>aluminium and steel</b> industries. We closed our first paid client within a month of launch and reached <b>five paid clients within four months</b>.</p>
+
+      <div class="ledger">
+        <div class="ledger-col">
+          <p class="label">What I owned directly</p>
+          <h3>Discovery, product &amp; first-client onboarding</h3>
+          <ul>
+            <li>Ran 100+ trade-floor buyer interviews and surfaced the CBAM opportunity.</li>
+            <li>Defined the MoSCoW scope, workflow architecture and end-to-end UI design.</li>
+            <li>Hand-held an aluminium/steel manufacturer client through full onboarding all the way to generating their final CBAM report.</li>
+          </ul>
+        </div>
+        <div class="ledger-col muted">
+          <p class="label">Where I partnered</p>
+          <h3>Sales demos &amp; commercial close</h3>
+          <ul>
+            <li>Joined every prospect demo as the product and technical lead to answer regulatory and workflow doubts live.</li>
+            <li>Leadership and sales led the commercial pitch, pricing and contract execution.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="retrospective">
+    <div>
+      <h2>Outcome &amp; hindsight</h2>
+      <p class="side-note">Shipping fast won the quarterly window, but AI-generated UI has real limits.</p>
+    </div>
+    <div class="essay">
+      <p>Launching in two months let Karbunwise capture an urgent regulatory window, turn a single-product LCA customer into a multi-product account and sign five paying clients across aluminium, steel and consulting within four months.</p>
+      <p>On product scope and compliance math, the MVP solved the exact pain users described. If I were building this platform from scratch today, the one call I would change is <b>bringing in an experienced UI/UX designer early</b>. To move fast on a two-month timeline, I designed the entire interface myself using AI design tools. While that got a working product into customers' hands quickly, dense industrial workflows like factory process-chain builders and mass-balance tables hit a clear usability ceiling without dedicated interaction-design craft.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap">
+    <div class="closing">
+      <div>
+        <h2>Want to go deeper on this?</h2>
+        <p>Happy to walk through the GreenCo discovery notes, MoSCoW trade-offs or how we modeled plant mass balance in a conversation.</p>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="emission-factor-engine.html">Read the AI engine case study &rarr;</a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>&copy; 2026 Aditya Shinde</span>
+      <span><a href="../index.html">Back to portfolio</a></span>
+    </footer>
+  </section>
+</main>
+
+</body>
+</html>
