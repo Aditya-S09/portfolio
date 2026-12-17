@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aditya Shinde | Product Manager</title>
-<meta name="description" content="Aditya Shinde is a product manager who built B2B climate-tech products at Karbunwise: an LCA platform, a CBAM compliance platform and an emission-factor matching engine.">
-<meta property="og:title" content="Aditya Shinde | Product Manager">
-<meta property="og:description" content="Product manager for B2B carbon-accounting products at Karbunwise. Doubled LCA revenue in 8 months, launched CBAM compliance from zero to 5 paid clients in 2 months, rebuilt an ML engine from 45% to 83%.">
+<title>Aditya Shinde | AI Product Manager</title>
+<meta name="description" content="Aditya Shinde is an AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM 0-to-1 to 5 paid clients in 2 months and rebuilt an ML engine from 45% to 83%.">
+<meta property="og:title" content="Aditya Shinde | AI Product Manager">
+<meta property="og:description" content="AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM from zero to 5 paid clients in 2 months, lifted ML match accuracy from 45% to 83%.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aditya-s09.github.io/portfolio/">
 <meta property="og:image" content="https://aditya-s09.github.io/portfolio/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aditya Shinde, Product Manager: turns messy, data-heavy problems into B2B products">
+<meta property="og:image:alt" content="Aditya Shinde, AI Product Manager for data-heavy B2B SaaS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebe2d0">
 <link rel="canonical" href="https://aditya-s09.github.io/portfolio/">
@@ -21,18 +21,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
-/* A sketchbook on kraft paper, read top to bottom. Classic serif display, clean grotesk body,
-   engraved coffee drawings in the margins. Every colour set explicitly. */
+/* Broadsheet editorial sketchbook on kraft paper.
+   Every engraving sits inside an explicit grid track so illustrations never collide with text.
+   Layout rhythm alternates intentionally: 2-col hero -> 4-col metrics -> 2x2 Karbunwise ledger ->
+   full-width shipped feature spread -> 2-col concept gallery -> 3-col research strip -> timeline -> 2-col background. */
 :root{
   --paper:#ebe2d0;
   --paper-deep:#e2d6c0;
   --ink:#241d18;
   --soft:#5f5348;
-  --rule:rgba(36,29,24,.2);
+  --rule:rgba(36,29,24,.22);
   --rule-soft:rgba(36,29,24,.12);
   --brown:#6a4128;
   --cherry:#9f3a2b;
-  --card:rgba(255,252,245,.55);
+  --tint:rgba(255,252,245,.42);
   --serif:"Gloock","Bodoni 72","Didot",Georgia,serif;
   --sans:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
   color-scheme:light;
@@ -41,183 +43,201 @@
 html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-  font-size:1.05rem;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  font-size:1.03rem;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.22  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+::selection{background:var(--ink);color:var(--paper);}
 img{max-width:100%;display:block;}
 h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;}
 ul{padding:0;list-style:none;}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;}
 a:hover{text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
 :focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:3px;}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.06;text-wrap:balance;}
 p,li{text-wrap:pretty;}
-/* Gloock has no x-sign or plus: set them in the sans so they read at full weight */
 .sym{font-family:var(--sans);font-weight:500;font-size:.78em;margin-left:.04em;}
-/* external links: a small arrow, plus screen-reader text added by the script */
 a[target="_blank"]::after{content:"\2197";font-family:var(--sans);font-size:.8em;margin-left:.2em;text-decoration:none;display:inline-block;}
 
 .wrap{width:min(1080px,100% - 2.6rem);margin-inline:auto;position:relative;z-index:1;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.divider{width:min(1080px,100% - 2.6rem);margin:0 auto;height:1px;background:var(--rule);position:relative;z-index:1;}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:40;background:rgba(235,226,208,.85);
+.top{position:sticky;top:0;z-index:40;background:rgba(235,226,208,.88);
   backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-bottom:1px solid var(--rule-soft);}
 .top .wrap{display:flex;align-items:center;gap:1rem;height:62px;}
-.wordmark{font-family:var(--serif);font-size:1.28rem;text-decoration:none;margin-right:auto;}
-.topnav{display:flex;gap:1.5rem;align-items:center;}
-.topnav a:not(.btn){color:var(--soft);font-weight:500;font-size:.96rem;text-decoration:none;}
+.wordmark{font-family:var(--serif);font-size:1.25rem;text-decoration:none;margin-right:auto;}
+.topnav{display:flex;gap:1.45rem;align-items:center;}
+.topnav a:not(.btn){color:var(--soft);font-weight:500;font-size:.94rem;text-decoration:none;}
 .topnav a:not(.btn):hover,.topnav a[aria-current="true"]{color:var(--ink);}
 .topnav a[aria-current="true"]{text-decoration:underline;text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem/1 var(--sans);
-  padding:.72rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:600 .9rem/1 var(--sans);
+  padding:.68rem 1.1rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);
   background:transparent;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;}
 .btn:hover{background:var(--ink);color:var(--paper);}
 .btn.solid{background:var(--ink);color:var(--paper);}
 .btn.solid:hover{background:var(--brown);border-color:var(--brown);}
-.btn.sm{padding:.56rem .9rem;font-size:.88rem;}
-@media (max-width:720px){
-  .top .wrap{gap:.8rem;}
-  .wordmark{font-size:1.12rem;}
-  .topnav{gap:.95rem;}
+.btn.sm{padding:.52rem .88rem;font-size:.86rem;}
+@media (max-width:680px){
+  .wordmark{font-size:1.1rem;}
+  .topnav{gap:.85rem;}
   .topnav a.wide{display:none;}
-  .topnav a:not(.btn){font-size:.92rem;}
+  .topnav a:not(.btn){font-size:.88rem;}
 }
 
 /* section scaffold */
 section{position:relative;}
-section[id],.win[id],.principle[id]{scroll-margin-top:76px;}
+section[id],.win-cell[id]{scroll-margin-top:76px;}
 .band{padding:clamp(2.6rem,5vw,4rem) 0;}
-.ill{position:absolute;pointer-events:none;user-select:none;z-index:0;opacity:.9;height:auto;}
-h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
+h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
 .hd-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.2rem;}
-.hd-row h2.hd{margin-bottom:.4rem;}
-.hd-row .ill{position:static;flex:none;width:clamp(9rem,15vw,14rem);}
-.divider{width:min(1080px,100% - 2.6rem);margin:0 auto;height:1px;background:var(--rule);position:relative;z-index:1;}
+.hd-row h2.hd{margin-bottom:.3rem;}
+.hd-row .vignette{flex:none;width:clamp(8rem,14vw,12.5rem);height:auto;mix-blend-mode:multiply;opacity:.92;}
+@media (max-width:680px){.hd-row .vignette{display:none;}}
 
-/* hero */
-.hero{padding:clamp(2rem,4.5vw,3.2rem) 0 clamp(1rem,2.5vw,1.8rem);}
-.herotext{max-width:42rem;}
-.hero h1{font-size:clamp(3rem,7vw,5.2rem);line-height:.95;letter-spacing:-.02em;}
-.hero .pitch{font-family:var(--serif);font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.22;
-  max-width:20ch;margin-top:1.1rem;}
-.hero .lede{margin-top:1.1rem;max-width:40ch;font-size:1.06rem;color:var(--ink);}
-.hero .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem;}
+/* HERO — dedicated 2-column grid framed cleanly in the opening viewport */
+.hero{padding:clamp(3.2rem,6.5vw,5rem) 0 clamp(3rem,6vw,4.5rem);}
+@media (min-width:821px){.hero{min-height:calc(100svh - 62px);display:flex;align-items:center;}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(11rem,22vw,16.5rem);gap:1.8rem 2.8rem;align-items:center;}
+.hero h1{font-size:clamp(3rem,6.8vw,5.1rem);line-height:.95;letter-spacing:-.02em;}
+.hero .pitch{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.22;margin-top:.95rem;color:var(--ink);}
+.hero .lede{margin-top:.95rem;max-width:54ch;font-size:1.04rem;color:var(--soft);}
+.hero .lede b{color:var(--ink);font-weight:600;}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.55rem;}
+.hero .status{margin-top:1rem;font-size:.9rem;color:var(--soft);}
+.hero-art{justify-self:end;width:100%;max-width:16.5rem;}
+.hero-art img{width:100%;height:auto;mix-blend-mode:multiply;opacity:.92;}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-art{display:none;}
+}
 
-/* metric band */
+/* METRICS */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:clamp(2rem,4vw,2.8rem);}
-.metric{border-top:2px solid var(--ink);padding-top:.9rem;text-decoration:none;color:var(--ink);display:block;}
+.metric{border-top:2px solid var(--ink);padding-top:.85rem;text-decoration:none;color:var(--ink);display:block;}
 .metric:hover{border-top-color:var(--cherry);}
 .metric:hover > span{color:var(--ink);}
-.metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);
-  display:block;line-height:1;letter-spacing:-.01em;}
-.metric > span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--soft);line-height:1.35;}
-/* visible cue that each number jumps to its story */
+.metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);
+  display:block;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.metric > span{display:block;margin-top:.45rem;font-size:.89rem;color:var(--soft);line-height:1.35;}
 .metric > span::after{content:"\00a0\2193";color:var(--cherry);font-weight:600;}
 @media (max-width:720px){.metrics{grid-template-columns:1fr 1fr;gap:1.3rem 1.1rem;}}
 
-/* about */
-.about-lede{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.25;max-width:24ch;}
-.principles{margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;}
-.principle{padding-top:1rem;border-top:1px solid var(--ink);}
-.principle h3{font-size:1.45rem;margin-bottom:.55rem;}
-.principle p{font-size:.98rem;color:var(--soft);}
-@media (max-width:760px){.principles{grid-template-columns:1fr;gap:1.6rem;}}
-
-/* karbunwise */
-.kw-top{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-items:end;margin-bottom:.4rem;}
-.kw-top h3{font-size:clamp(1.7rem,3vw,2.3rem);}
-.kw-top h3 .t{font-family:var(--sans);font-size:1rem;color:var(--soft);letter-spacing:0;white-space:nowrap;}
-.kw-top .meta{font-weight:600;color:var(--brown);margin-top:.4rem;}
-.kw-top p{color:var(--ink);font-size:1.02rem;max-width:66ch;}
-.wins{margin-top:1.8rem;border-top:2px solid var(--ink);}
-.win{display:grid;grid-template-columns:clamp(6.5rem,13vw,9rem) 1fr;gap:1.6rem;
-  padding:1.3rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
-.win .fig{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1;white-space:nowrap;}
-.win .fig small{display:block;white-space:normal;font-family:var(--sans);font-weight:600;font-size:.78rem;color:var(--cherry);margin-top:.4rem;letter-spacing:.03em;}
-.win h3{font-size:1.2rem;margin-bottom:.35rem;}
-.win p{font-size:.98rem;color:var(--soft);max-width:62ch;}
-@media (max-width:620px){.win{grid-template-columns:1fr;gap:.45rem;}}
-
-/* case studies */
-.case{display:grid;grid-template-columns:230px 1fr;gap:clamp(1.4rem,3vw,2.6rem);
-  padding:clamp(1.8rem,3.5vw,2.6rem) 0;border-top:1px solid var(--rule);align-items:start;}
-.case:first-of-type{border-top:2px solid var(--ink);}
-.sketch{position:sticky;top:84px;}
-.plate{padding:.3rem;min-height:160px;display:flex;align-items:center;justify-content:center;}
-.plate img{width:auto;max-width:94%;max-height:168px;mix-blend-mode:multiply;}
-.sketch .cap{margin-top:.6rem;font-size:.84rem;color:var(--soft);font-style:italic;}
-.case .k{font-size:.84rem;color:var(--brown);font-weight:600;margin-bottom:.45rem;}
-.case h3{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:.6rem;}
-.case .r{font-family:var(--serif);font-size:1.18rem;line-height:1.32;max-width:52ch;margin-bottom:1rem;}
-.case .r mark{background:transparent;color:var(--cherry);font-style:italic;}
-.case .body{font-size:1rem;color:var(--ink);max-width:66ch;}
-.case .body + .body{margin-top:.75rem;}
-.case .body b{font-weight:600;}
-.case .out{margin-top:1rem;}
-.case .out a{font-weight:600;font-size:.94rem;white-space:nowrap;}
-@media (max-width:720px){
-  /* phones: title and result first, the drawing follows as a small closing vignette */
-  .case{display:flex;flex-direction:column;gap:1.1rem;}
-  .sketch{position:static;order:2;max-width:150px;}
-  .plate{min-height:0;justify-content:flex-start;}
-  .plate img{max-height:110px;}
+/* AT KARBUNWISE — 2x2 broadsheet ledger grid (scannable in one viewport) */
+.kw-head{display:grid;grid-template-columns:1fr 1.25fr;gap:1.2rem 2.8rem;align-items:end;margin-bottom:1.8rem;}
+.kw-head h3{font-size:clamp(1.55rem,2.6vw,2rem);}
+.kw-head h3 .t{font-family:var(--sans);font-size:.96rem;color:var(--soft);font-weight:500;}
+.kw-head .meta{font-weight:600;color:var(--brown);font-size:.94rem;margin-top:.35rem;}
+.kw-head p{color:var(--soft);font-size:.99rem;max-width:60ch;}
+.wins-grid{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);}
+.win-cell{padding:1.55rem 0;border-bottom:1px solid var(--rule);}
+.win-cell:nth-child(odd){padding-right:2.2rem;border-right:1px solid var(--rule);}
+.win-cell:nth-child(even){padding-left:2.2rem;}
+.win-cell:nth-last-child(-n+2){border-bottom:0;}
+.win-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.6rem;}
+.win-num{font-family:var(--serif);font-size:clamp(1.75rem,3vw,2.35rem);line-height:1;font-variant-numeric:tabular-nums;}
+.win-tag{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--cherry);}
+.win-cell h4{font-size:1.22rem;margin-bottom:.45rem;}
+.win-cell p{font-size:.96rem;color:var(--soft);line-height:1.56;}
+.win-cell .go{display:inline-block;margin-top:.65rem;font-weight:600;font-size:.92rem;color:var(--ink);}
+@media (max-width:780px){
+  .kw-head{grid-template-columns:1fr;}
+  .wins-grid{grid-template-columns:1fr;}
+  .win-cell:nth-child(odd){padding-right:0;border-right:0;}
+  .win-cell:nth-child(even){padding-left:0;}
+  .win-cell:nth-last-child(-n+2){border-bottom:1px solid var(--rule);}
+  .win-cell:last-child{border-bottom:0;}
 }
 
-/* more work */
-.more{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
-.more .m{padding-top:1rem;border-top:1px solid var(--ink);}
-.more .m .k{font-size:.84rem;color:var(--brown);font-weight:600;margin-bottom:.4rem;}
-.more .m h3{font-size:1.3rem;margin-bottom:.4rem;}
-.more .m p{font-size:.95rem;color:var(--soft);}
-.more .m a{display:inline-block;margin-top:.5rem;font-weight:600;font-size:.92rem;}
+/* CASE STUDIES — 3 distinct visual tiers:
+   Tier 1: Featured full-width shipped spread
+   Tier 2: Side-by-side 2-column concept gallery
+   Tier 3: 3-column research, writing & registered design strip */
+.tier-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brown);margin-bottom:.8rem;}
+.tier-label.spaced{margin-top:2.8rem;}
+
+.feature-spread{display:grid;grid-template-columns:270px 1fr;gap:clamp(1.6rem,3.5vw,3rem);align-items:center;
+  padding:clamp(1.8rem,3.4vw,2.5rem) 0;
+  background:transparent;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+.feature-art{display:flex;flex-direction:column;align-items:center;}
+.feature-art img{width:100%;max-width:240px;height:auto;mix-blend-mode:multiply;}
+.feature-art figcaption{margin-top:.6rem;font-size:.82rem;color:var(--soft);font-style:italic;text-align:center;}
+.feature-body .k{font-size:.82rem;color:var(--cherry);font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.45rem;}
+.feature-body h3{font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:.65rem;}
+.feature-body .r{font-family:var(--serif);font-size:1.18rem;line-height:1.32;max-width:50ch;margin-bottom:.85rem;}
+.feature-body .r mark{background:transparent;color:var(--cherry);font-style:italic;}
+.feature-body p.desc{font-size:.98rem;color:var(--soft);max-width:60ch;}
+.feature-body .cta-row{margin-top:1.15rem;}
+@media (max-width:780px){
+  .feature-spread{grid-template-columns:1fr;padding:1.5rem 1.1rem;}
+  .feature-art{order:2;max-width:200px;}
+}
+
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;border-top:1px solid var(--ink);padding-top:1.8rem;}
+.concept{display:flex;flex-direction:column;}
+.concept-plate{height:150px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:1rem;}
+.concept-plate img{max-height:142px;width:auto;mix-blend-mode:multiply;}
+.concept .k{font-size:.82rem;color:var(--brown);font-weight:600;margin-bottom:.35rem;}
+.concept h3{font-size:1.45rem;margin-bottom:.5rem;}
+.concept .r{font-family:var(--serif);font-size:1.06rem;line-height:1.32;margin-bottom:.65rem;}
+.concept .r mark{background:transparent;color:var(--cherry);font-style:italic;}
+.concept p.desc{font-size:.95rem;color:var(--soft);margin-bottom:.85rem;}
+.concept .out{margin-top:auto;}
+.concept .out a{font-weight:600;font-size:.92rem;}
+@media (max-width:740px){.concept-grid{grid-template-columns:1fr;gap:2.2rem;}}
+
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid var(--ink);padding-top:1.4rem;}
+.more .m .k{font-size:.8rem;color:var(--brown);font-weight:600;margin-bottom:.35rem;}
+.more .m h3{font-size:1.22rem;margin-bottom:.4rem;}
+.more .m p{font-size:.93rem;color:var(--soft);}
+.more .m a{display:inline-block;margin-top:.55rem;font-weight:600;font-size:.9rem;}
 @media (max-width:760px){.more{grid-template-columns:1fr;gap:1.6rem;}}
 
-/* earlier */
+/* BEFORE PRODUCT */
 .jobs{border-top:2px solid var(--ink);}
 .job{display:grid;grid-template-columns:clamp(8rem,15vw,11rem) 1fr;gap:1.6rem;
-  padding:1.4rem 0;border-bottom:1px solid var(--rule);}
-.job .when{color:var(--soft);font-size:.9rem;}
-.job h3{font-size:1.3rem;}
-.job .role{color:var(--brown);font-weight:600;font-size:.95rem;margin:.15rem 0 .5rem;}
-.job p{font-size:.98rem;color:var(--soft);max-width:66ch;}
-@media (max-width:620px){.job{grid-template-columns:1fr;gap:.4rem;}}
+  padding:1.3rem 0;border-bottom:1px solid var(--rule);}
+.job .when{color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums;}
+.job h3{font-size:1.28rem;}
+.job .role{color:var(--brown);font-weight:600;font-size:.93rem;margin:.15rem 0 .45rem;}
+.job p{font-size:.96rem;color:var(--soft);max-width:64ch;}
+@media (max-width:620px){.job{grid-template-columns:1fr;gap:.35rem;}}
 
-/* background */
-.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3.2rem;}
-.bg h3{font-size:1.4rem;margin-bottom:.9rem;}
-.bg li{padding:.65rem 0;border-top:1px solid var(--rule);}
+/* BACKGROUND */
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 3.2rem;border-top:2px solid var(--ink);padding-top:1.6rem;}
+.bg h3{font-size:1.35rem;margin-bottom:.85rem;}
+.bg li{padding:.6rem 0;border-top:1px solid var(--rule-soft);}
 .bg li:first-child{border-top:0;padding-top:0;}
 .bg li b{font-weight:600;}
-.bg li span{display:block;color:var(--soft);font-size:.9rem;margin-top:.1rem;}
-.bg-note{grid-column:1/-1;font-family:var(--serif);font-size:1.15rem;color:var(--ink);max-width:52ch;line-height:1.35;}
-.certs{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1.5rem;}
-.certs h3{font-size:1.4rem;margin-bottom:1rem;}
-.certs ul{display:flex;flex-wrap:wrap;gap:.6rem;}
-.certs li{border:1px solid var(--rule);border-radius:999px;padding:.5rem 1rem;font-size:.92rem;background:var(--card);}
+.bg li span{display:block;color:var(--soft);font-size:.89rem;margin-top:.1rem;}
+.certs{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1.3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;}
+.certs h3{font-size:1.15rem;margin-right:.4rem;}
+.certs ul{display:flex;flex-wrap:wrap;gap:.55rem;}
+.certs li{border:1px solid var(--rule);border-radius:999px;padding:.4rem .9rem;font-size:.88rem;background:var(--tint);}
 .certs li.lnk{border-color:var(--ink);}
 .certs li a{font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);}
 .certs li a:hover{text-decoration-color:var(--cherry);}
 @media (max-width:680px){.bg-grid{grid-template-columns:1fr;gap:1.8rem;}}
 
-/* contact */
-.contact{padding:clamp(3.5rem,7vw,6rem) 0;}
-.contact h2{font-size:clamp(2.8rem,7vw,5rem);line-height:.98;letter-spacing:-.02em;}
-.contact .lede{margin-top:1.2rem;max-width:42ch;font-size:1.12rem;}
-.mail{margin-top:1.5rem;font:600 clamp(1.3rem,3vw,2rem)/1.1 var(--sans);overflow-wrap:anywhere;}
+/* CONTACT — clean 2-col grid so branch engraving never overlaps links */
+.contact{padding:clamp(3rem,6vw,4.8rem) 0 2.4rem;}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(8.5rem,15vw,12.5rem);gap:2rem;align-items:center;}
+.contact h2{font-size:clamp(2.6rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.02em;}
+.contact .lede{margin-top:1rem;max-width:48ch;font-size:1.05rem;color:var(--soft);}
+.mail{margin-top:1.3rem;font:600 clamp(1.25rem,2.8vw,1.9rem)/1.1 var(--sans);overflow-wrap:anywhere;}
 .mail button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;
   border-bottom:2px solid var(--cherry);}
 .mail button:hover{color:var(--cherry);}
-.copied{display:inline-block;margin-left:.7rem;font-size:.9rem;color:var(--brown);font-weight:600;}
+.copied{display:inline-block;margin-left:.7rem;font-size:.88rem;color:var(--brown);font-weight:600;}
 .copied.err{color:var(--cherry);}
-.links{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.65rem;}
-.foot{margin-top:3.2rem;padding-top:1.2rem;border-top:1px solid var(--rule);
+.links{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.65rem;}
+.contact-art{justify-self:end;width:100%;}
+.contact-art img{width:100%;height:auto;mix-blend-mode:multiply;opacity:.9;}
+.foot{margin-top:2.8rem;padding-top:1.2rem;border-top:1px solid var(--rule);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--soft);font-size:.84rem;}
-
-@media (max-width:860px){
-  .kw-top{grid-template-columns:1fr;}
-  /* below 860px the margin drawings would sit on top of the text */
-  .ill{display:none;}
+@media (max-width:760px){
+  .contact-grid{grid-template-columns:1fr;}
+  .contact-art{display:none;}
 }
 </style>
 </head>
@@ -228,8 +248,8 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     <a class="wordmark" href="#top">Aditya Shinde</a>
     <nav class="topnav" aria-label="Sections">
       <a href="#work">Work</a>
-      <a class="wide" href="#cases">Case studies</a>
-      <a class="wide" href="#about">About</a>
+      <a href="#cases">Cases</a>
+      <a class="wide" href="#background">Background</a>
       <a href="#contact">Contact</a>
       <a class="btn sm solid" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
@@ -240,25 +260,29 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- HERO -->
   <section class="hero">
-    <img class="ill" src="assets/ill/cup.webp" alt="" width="720" height="537" style="width:clamp(9rem,17vw,16rem);right:4%;top:22%;" fetchpriority="low">
     <div class="wrap">
-      <div class="herotext">
-        <h1>Aditya Shinde</h1>
-        <p class="pitch">I turn messy, data-heavy problems into B2B products that customers pay for.</p>
-        <p class="lede">Until October 2026 I was PM at Karbunwise, a climate-tech startup. Before product I spent two years building machine-learning models, so I work closely with engineers and read the data myself.</p>
-        <div class="actions">
-          <a class="btn solid" href="#work">See the work</a>
-          <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-          <a class="btn" href="https://www.linkedin.com/in/aditya-shinde-271700205/" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="hero-grid">
+        <div>
+          <h1>Aditya Shinde</h1>
+          <p class="pitch">AI Product Manager for data-heavy B2B SaaS.</p>
+          <p class="lede">1+ year in product at <b>Karbunwise</b> and 1.5+ years in ML engineering. Doubled LCA platform revenue in 8 months, launched CBAM 0-to-1 to 5 paid clients and lifted emission-factor match accuracy from 45% to 83%.</p>
+          <div class="actions">
+            <a class="btn solid" href="mailto:adityashinde2070@gmail.com">Email me</a>
+            <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+            <a class="btn" href="https://www.linkedin.com/in/aditya-shinde-271700205/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <p class="status">Open to work &middot; Ready to relocate or work remote</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/ill/cup.webp" alt="" width="720" height="537">
         </div>
       </div>
-    </div>
-    <div class="wrap">
+
       <div class="metrics">
         <a class="metric" href="#win-lca"><b>2<span class="sym">&times;</span></b><span>LCA platform revenue in 8 months</span></a>
-        <a class="metric" href="#win-engine"><b>45&rarr;83%</b><span>ML match accuracy, rebuilt from scratch</span></a>
-        <a class="metric" href="#win-cbam"><b>0&rarr;5</b><span>Paid clients on a product launched in 2 months</span></a>
-        <a class="metric" href="#principle-customer"><b>100<span class="sym">+</span></b><span>Buyer interviews turned into roadmap</span></a>
+        <a class="metric" href="#win-engine"><b>45&rarr;83%</b><span>ML match accuracy (consultant-accepted Top-3)</span></a>
+        <a class="metric" href="#win-cbam"><b>0&rarr;5</b><span>Paid enterprise clients on CBAM in 2 months</span></a>
+        <a class="metric" href="#win-engine"><b>3&ndash;4d&rarr;&lt;1d</b><span>Client onboarding turnaround after rebuild</span></a>
       </div>
     </div>
   </section>
@@ -267,25 +291,38 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- WORK -->
   <section class="band" id="work">
-    <img class="ill" src="assets/ill/cherries.webp" alt="" width="473" height="720" style="width:clamp(7rem,11vw,11rem);right:2%;bottom:8%;" loading="lazy">
     <div class="wrap">
       <h2 class="hd">At Karbunwise</h2>
-      <div class="kw-top">
+      <div class="kw-head">
         <div>
           <h3>Product Manager <span class="t">(Founder's Associate)</span></h3>
-          <p class="meta">Aug 2025 &ndash; Oct 2026 · Hyderabad</p>
+          <p class="meta">Aug 2025 &ndash; Oct 2026 &middot; Hyderabad</p>
         </div>
-        <p>A climate-tech startup that helps companies measure their carbon footprint. I owned discovery, the roadmap and go-to-market across two products, a life-cycle assessment (LCA) platform and a compliance platform for CBAM, the EU's carbon border tax, and rebuilt a third's ML core, working with a team of five engineers.</p>
+        <p>A B2B climate-tech startup helping industrial companies measure and report carbon footprints. I owned discovery (100+ buyer interviews at GreenCo and ChemExpo), PRDs, roadmap and GTM across two products and rebuilt the emission-factor ML engine alongside five engineers.</p>
       </div>
-      <div class="wins">
-        <div class="win" id="win-lca"><div class="fig">2<span class="sym">&times;</span><small>REVENUE IN 8 MONTHS</small></div>
-          <div><h3>Revamped the LCA platform</h3><p>Clients kept hitting calculation errors on a fragile, patched codebase. I led an end-to-end rebuild as PM, owning discovery, PRD, roadmap and go-to-market. I deferred plugin integrations to put calculation accuracy and trust in the numbers first. The complaints stopped, revenue doubled in 8 months with 100% client retention, and enterprise clients signed in the UAE, India and the&nbsp;UK.</p></div></div>
-        <div class="win" id="win-cbam"><div class="fig">0&rarr;5<small>PAID CLIENTS</small></div>
-          <div><h3>Launched a CBAM compliance platform from zero in two months</h3><p>I surfaced an EU carbon-border compliance need with manufacturers at GreenCo, an industry event, sized the market and benchmarked incumbents. Demand was rising, so I paused predictive analytics to ship in two months. Paid enterprise clients signed within a month of launch, and it now has five paid clients, including an existing LCA client who bought it as a&nbsp;cross-sell.</p></div></div>
-        <div class="win" id="win-engine"><div class="fig">45&rarr;83%<small>MATCH ACCURACY</small></div>
-          <div><h3>Rebuilt the emission-factor engine</h3><p>Emission factors are the published values that turn a material or activity into its carbon footprint. I reworked the semantic engine that maps client materials to them. Instead of relying on a raw LLM API alone, we built our own domain knowledge base to ground the model in the nuances of emission data. Accuracy was validated against 70k+ expert-mapped entries. Onboarding dropped from four days of manual work to under&nbsp;one.</p></div></div>
-        <div class="win" id="win-inbound"><div class="fig">+19%<small>ACTIVE USERS</small></div>
-          <div><h3>Opened the first inbound channel</h3><p>I built seven self-serve calculators, the company's first inbound motion on a previously outbound-only funnel. It went from zero to three to five qualified demos a month, with a 19% lift in active site&nbsp;users.</p></div></div>
+
+      <div class="wins-grid">
+        <div class="win-cell" id="win-lca">
+          <div class="win-top"><span class="win-num">2<span class="sym">&times;</span></span><span class="win-tag">Revenue in 8 months</span></div>
+          <h4>Revamped the LCA platform</h4>
+          <p>Owned the end-to-end rebuild of a fragile codebase and deferred plugin integrations to put calculation accuracy first. Error complaints dropped to zero, revenue doubled in 8 months with 100% retention and enterprise accounts signed in the UAE, India and the UK.</p>
+        </div>
+        <div class="win-cell" id="win-cbam">
+          <div class="win-top"><span class="win-num">0&rarr;5</span><span class="win-tag">Paid enterprise clients</span></div>
+          <h4>Launched CBAM compliance 0-to-1 in 2 months</h4>
+          <p>Surfaced EU carbon-border compliance urgency with exporters at GreenCo, sized the market and paused predictive analytics to ship the MVP in two months. Signed paid clients within a month of launch, including an existing LCA cross-sell.</p>
+        </div>
+        <div class="win-cell" id="win-engine">
+          <div class="win-top"><span class="win-num">45&rarr;83%</span><span class="win-tag">Match accuracy</span></div>
+          <h4>Rebuilt the emission-factor engine</h4>
+          <p>Replaced flat fuzzy search over 200k+ factors with scope-compartmentalized retrieval, a domain knowledge base and pgvector search, cutting onboarding from 3&ndash;4 days to under 1 day.</p>
+          <a class="go" href="cases/emission-factor-engine.html">Read the full technical case study &rarr;</a>
+        </div>
+        <div class="win-cell" id="win-inbound">
+          <div class="win-top"><span class="win-num">+19%</span><span class="win-tag">Inbound PLG funnel</span></div>
+          <h4>Opened the first self-serve inbound channel</h4>
+          <p>Specced and shipped seven self-serve carbon calculators on a previously outbound-only funnel, generating 0 to 3&ndash;5 qualified demos a month and a 19% lift in active site users.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -295,88 +332,69 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
   <!-- CASES -->
   <section class="band" id="cases">
     <div class="wrap">
-      <h2 class="hd">Selected case studies</h2>
+      <h2 class="hd">Case studies</h2>
 
-      <article class="case">
-        <figure class="sketch">
-          <div class="plate"><img src="assets/ill/case-procurement.webp" alt="Engraving of roped export crates" width="700" height="760" loading="lazy"></div>
-          <figcaption class="cap">From factory floor to freight</figcaption>
+      <p class="tier-label">Shipped at Karbunwise</p>
+      <article class="feature-spread">
+        <figure class="feature-art">
+          <img src="assets/ill/case-engine.webp" alt="Engraving of a brass balance scale sorting index cards and specimen vials into three trays" width="760" height="666" loading="lazy">
+          <figcaption>Scoped retrieval &amp; held-out eval</figcaption>
         </figure>
-        <div>
-          <p class="k">Product concept · MVP scope</p>
+        <div class="feature-body">
+          <p class="k">Shipped product deep dive &middot; AI / Semantic retrieval</p>
+          <h3>Rebuilding the emission-factor engine</h3>
+          <p class="r">Eliminated forced-tag hallucination and Scope 1/2/3 leakage to lift <mark>consultant-accepted Top-3 accuracy from 45% to 83%</mark>.</p>
+          <p class="desc">Covers the root-cause audit, why we rejected a billion-parameter LLM for scope compartmentalization + pgvector, our held-out evaluation split across 70k+ expert-mapped entries, what still breaks on the remaining 17% and two architectural calls I would change in hindsight.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="cases/emission-factor-engine.html">Read the full case study &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <p class="tier-label spaced">Product concepts &amp; PRDs</p>
+      <div class="concept-grid">
+        <article class="concept">
+          <div class="concept-plate">
+            <img src="assets/ill/case-procurement.webp" alt="Engraving of roped export crates" width="700" height="760" loading="lazy">
+          </div>
+          <p class="k">Product concept &middot; MVP scope</p>
           <h3>Cross-border procurement platform</h3>
           <p class="r">A competitive teardown of <mark>Flexport, Alibaba and Coupa</mark>, a five-stage journey map and a prioritised MVP.</p>
-          <p class="body">US importers source from India over spreadsheets, email and WhatsApp, with no audit trail and no view of the factory floor. A static purchase order never matches production, so one missing customs document can hold a whole shipment.</p>
-          <p class="body">I mapped the journey in five stages and found the white space nobody owns: Flexport runs logistics, Alibaba runs discovery, the big ERPs run finance, but the middle from PO to shipment is empty. I scoped an MVP for that middle: shared PO collaboration, milestone updates with photo proof, an auditable change history and a customs-doc checklist that hands straight to the freight forwarder.</p>
+          <p class="desc">US importers source from India over spreadsheets and WhatsApp with zero factory-floor audit trail. Isolated the unowned middle between PO and shipment and scoped shared PO collaboration, photo-verified milestones and customs-doc handoff.</p>
           <p class="out"><a href="https://aditya-s09.github.io/Procurement_SaaS/" target="_blank" rel="noopener">Read the full case study</a></p>
-        </div>
-      </article>
+        </article>
 
-      <article class="case">
-        <figure class="sketch">
-          <div class="plate"><img src="assets/ill/case-unnati.webp" alt="Engraving of a coin pot with a sprout" width="760" height="760" loading="lazy"></div>
-          <figcaption class="cap">Savings that grow</figcaption>
-        </figure>
-        <div>
-          <p class="k">Product strategy · PRD</p>
+        <article class="concept">
+          <div class="concept-plate">
+            <img src="assets/ill/case-unnati.webp" alt="Engraving of a coin pot with a sprout" width="760" height="760" loading="lazy">
+          </div>
+          <p class="k">Product strategy &middot; PRD</p>
           <h3>Unnati, savings for rural women</h3>
           <p class="r">A full PRD with a go-to-market built on <mark>Self-Help-Group networks</mark> and a phased roadmap to micro-credit.</p>
-          <p class="body">Rural women are India's largest untapped savings market, but literacy, trust and access keep them out, and their income is irregular. A screen-first app would not land, because trust in a village is carried by people and not interfaces.</p>
-          <p class="body">So I designed Unnati as phygital: digital rails with a human front door. A voice-first app in the local language, goal-based savings jars, &#8377;20-a-day UPI AutoPay and digital gold, onboarded by local Sakhi agents, with kirana stores as the cash-in and cash-out points.</p>
+          <p class="desc">Designed as phygital rather than screen-first: voice-first local-language flows, goal-based savings jars, &#8377;20-a-day UPI AutoPay and digital gold, onboarded by local Sakhi agents with kirana stores as cash-in and cash-out points.</p>
           <p class="out"><a href="https://aditya-s09.github.io/Unnati/" target="_blank" rel="noopener">Read the full strategy</a></p>
-        </div>
-      </article>
-
-      <article class="case">
-        <figure class="sketch">
-          <div class="plate"><img src="assets/ill/case-risk.webp" alt="Engraving of a cresting wave" width="760" height="514" loading="lazy"></div>
-          <figcaption class="cap">Daily moves, hidden in the month</figcaption>
-        </figure>
-        <div>
-          <p class="k">Research paper · SSRN</p>
-          <h3>Daily risk from monthly marks</h3>
-          <p class="r">Monthly marks understate tail risk by <mark>33%</mark>. The model cut drawdown error 69% and correlation error 56%.</p>
-          <p class="body">Illiquid portfolios are marked once a month, which hides how violently they move day to day and understates the tail risk that regulators and investors watch. That daily structure turns out to be reconstructable, because it leaves a signature in the monthly marks once you model the hierarchy and the correlations together.</p>
-          <p class="body">I built a three-stage, hierarchy-constrained diffusion model with cross-asset attention on NIFTY50 equities, benchmarked against Denton, Brownian-Bridge and GARCH(1,1).</p>
-          <p class="out"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372438" target="_blank" rel="noopener">Read on SSRN</a></p>
-        </div>
-      </article>
-
-      <article class="case">
-        <figure class="sketch">
-          <div class="plate"><img src="assets/ill/case-quickcommerce.webp" alt="Engraving of a parcel inspected with a magnifying glass" width="760" height="697" loading="lazy"></div>
-          <figcaption class="cap">Every order, checked at the door</figcaption>
-        </figure>
-        <div>
-          <p class="k">Problem analysis · Medium article</p>
-          <h3>Quick commerce's quality crisis</h3>
-          <p class="r">A root-cause breakdown and three <mark>workflow redesigns</mark> three teams could ship.</p>
-          <p class="body">As ten-minute delivery scaled, quality complaints surged, wrong items, damaged goods and expired stock, putting a fast-growing market's trust and roughly &#8377;5,000 Cr of revenue at risk. It reads like a warehouse problem but it is really a workflow one: returns are a dead end instead of a signal, and the app never asks the right question at the right moment.</p>
-          <p class="body">I proposed three fixes the support, QC and app teams could ship: refund triage that routes by failure type, a dark-store QC checkpoint before dispatch and app-side design that catches defects at the door rather than the doorstep.</p>
-          <p class="out"><a href="https://medium.com/@adityashinde2036/the-5-000-cr-question-can-quick-commerce-fix-its-quality-crisis-before-its-too-late-a93e7e110f05" target="_blank" rel="noopener">Read the article</a></p>
-        </div>
-      </article>
-
-      <div class="more">
-        <div class="m"><p class="k">Platform concept</p><h3>DevNexus</h3><p>One living profile for student developers, pulling live stats from GitHub, LeetCode and more so recruiters see progress and not just a resume.</p></div>
-        <div class="m"><p class="k">Analytics, +15% revenue</p><h3>Campus cafe study</h3><p>Surveys, interviews and inferential statistics to find where a campus cafe leaked money. The changes that followed lifted revenue 15%.</p><a href="https://github.com/Aditya-S09/BDM_Project/blob/main/Performance_Analysis.pdf" target="_blank" rel="noopener">Read the report</a></div>
-        <div class="m"><p class="k">Registered design, YUKTI finalist</p><h3>Coinic</h3><p>An investment-awareness product, shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian design No.&nbsp;396590-001.</p></div>
+        </article>
       </div>
-    </div>
-  </section>
 
-  <div class="divider"></div>
-
-  <!-- ABOUT -->
-  <section class="band" id="about">
-    <img class="ill" src="assets/ill/branch.webp" alt="" width="668" height="720" style="width:clamp(8rem,13vw,13rem);right:1%;top:12%;" loading="lazy">
-    <div class="wrap">
-      <h2 class="hd">How I work</h2>
-      <p class="about-lede">I judge a launch by what it changed. Revenue, accuracy, time saved and new leads. Every number here has work behind it.</p>
-      <div class="principles">
-        <div class="principle" id="principle-customer"><h3>Start with the customer</h3><p>My best launches began as conversations. Stakeholder interviews at RN Architects and 100+ buyer chats at industry events for Karbunwise.</p></div>
-        <div class="principle"><h3>Read the data myself</h3><p>An ML background means I can scope technical work with engineers, question a model's output and rebuild it when it is not good enough, as I did with the emission-factor engine.</p></div>
-        <div class="principle"><h3>Ship, then measure</h3><p>I would rather put a rough version in front of real users and watch what happens than polish something nobody has touched. That is why CBAM shipped in two months while predictive analytics waited.</p></div>
+      <p class="tier-label spaced">Research, writing &amp; registered design</p>
+      <div class="more">
+        <div class="m">
+          <p class="k">Research paper &middot; SSRN #7372438</p>
+          <h3>Daily risk from monthly marks</h3>
+          <p>Showed monthly marks understate portfolio tail risk by 33%. Built a hierarchy-constrained diffusion model on NIFTY50 equities cutting drawdown error 69% vs. standard baselines.</p>
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372438" target="_blank" rel="noopener">Read on SSRN</a>
+        </div>
+        <div class="m">
+          <p class="k">Problem analysis &middot; Medium</p>
+          <h3>Quick commerce's quality crisis</h3>
+          <p>Root-cause breakdown of surging ten-minute delivery defects with three workflow redesigns across support triage, dark-store QC checkpoints and doorstep defect capture.</p>
+          <a href="https://medium.com/@adityashinde2036/the-5-000-cr-question-can-quick-commerce-fix-its-quality-crisis-before-its-too-late-a93e7e110f05" target="_blank" rel="noopener">Read the article</a>
+        </div>
+        <div class="m">
+          <p class="k">Registered design &middot; YUKTI finalist</p>
+          <h3>Coinic</h3>
+          <p>An investment-awareness product shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian Patent Office Design No.&nbsp;396590-001.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -388,15 +406,15 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     <div class="wrap">
       <div class="hd-row">
         <h2 class="hd">Before product</h2>
-        <img class="ill" src="assets/ill/scoop.webp" alt="" width="720" height="307" loading="lazy">
+        <img class="vignette" src="assets/ill/scoop.webp" alt="" width="720" height="307" loading="lazy">
       </div>
       <div class="jobs">
         <div class="job"><div class="when">Jul 2024 &ndash; Jul 2025</div>
-          <div><h3>RN Architects</h3><p class="role">AI Engineer, remote</p><p>Found through stakeholder interviews that cost estimation was the top client pain, then built a forecasting model 20% more accurate than manual estimates, which cut change-order disputes. Ran the buy-vs-build analysis on AI design tools and built a lightweight CRM from zero that the company adopted as its in-house client-tracking system.</p></div></div>
+          <div><h3>RN Architects</h3><p class="role">AI Engineer, remote</p><p>Found through stakeholder interviews that cost estimation was the top client pain, then built a forecasting model 20% more accurate than manual estimates, cutting change-order disputes. Ran the buy-vs-build analysis on AI design tools and built a lightweight CRM from zero adopted company-wide.</p></div></div>
         <div class="job"><div class="when">Dec 2023 &ndash; Apr 2024</div>
           <div><h3>Ignitus</h3><p class="role">Machine Learning Intern, USA remote</p><p>Shipped a client-segmentation classifier at 88.5% accuracy (F1 0.84) after diagnosing and fixing a severe class-imbalance bottleneck with SMOTE and threshold tuning.</p></div></div>
         <div class="job"><div class="when">Dec 2023 &ndash; Apr 2024</div>
-          <div><h3>IIITDM Kurnool</h3><p class="role">In-house AI Intern, concurrent</p><p>Our remote campus had no round-the-clock medical help, so our team built and deployed a medical-assistant chatbot on a fine-tuned open-source model (Mistral-7B, LoRA). It ran on the institute intranet with no internet at all, so it worked fully offline and kept health queries on&nbsp;campus.</p></div></div>
+          <div><h3>IIITDM Kurnool</h3><p class="role">In-house AI Intern, concurrent</p><p>Built and deployed an offline medical-assistant chatbot on a fine-tuned open-source model (Mistral-7B, LoRA) running on the institute intranet so campus health queries stayed private with zero internet dependency.</p></div></div>
       </div>
     </div>
   </section>
@@ -405,7 +423,6 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- BACKGROUND -->
   <section class="band" id="background">
-    <img class="ill" src="assets/ill/bean.webp" alt="" width="160" height="156" style="width:clamp(5rem,8vw,8rem);right:3%;bottom:11%;" loading="lazy">
     <div class="wrap">
       <h2 class="hd">Background</h2>
       <div class="bg-grid">
@@ -426,16 +443,13 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
           </ul>
         </div>
         <div class="certs">
-          <h3>Certifications and programs</h3>
+          <h3>Selected programs</h3>
           <ul>
             <li class="lnk"><a href="https://www.credly.com/badges/3abb8181-cceb-4701-a66b-aaedd8c44970/public_url" target="_blank" rel="noopener">McKinsey.org Forward Program</a></li>
             <li>Amazon ML Summer School 2023</li>
-            <li class="lnk"><a href="https://www.credly.com/users/aditya_shinde/badges/credly" target="_blank" rel="noopener">Google Cloud skill badges</a></li>
             <li class="lnk"><a href="https://www.coursera.org/account/accomplishments/verify/N98EXXOZINGY" target="_blank" rel="noopener">Google: Foundations of Project Management</a></li>
-            <li>DeepLearning.AI: Supervised Machine Learning</li>
           </ul>
         </div>
-        <p class="bg-note">Outside work I write poetry, with two poems published in my institute's magazine Eunoia, and I read about decision-making and investing.</p>
       </div>
     </div>
   </section>
@@ -444,19 +458,25 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <img class="ill" src="assets/ill/branch.webp" alt="" width="668" height="720" style="width:clamp(9rem,15vw,15rem);right:4%;top:42%;" loading="lazy">
     <div class="wrap">
-      <h2>Let's talk.</h2>
-      <p class="lede">I am looking for a product role on a team that ships. If you are building something data-heavy I would love to hear about it. If you are in Pune the coffee is on me.</p>
-      <p class="mail"><button type="button" id="copy" aria-describedby="copied"><span id="addr">adityashinde2070@gmail.com</span></button><span class="copied" id="copied" aria-live="polite"></span></p>
-      <div class="links">
-        <a class="btn" href="mailto:adityashinde2070@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/aditya-shinde-271700205/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/Aditya-S09" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://medium.com/@adityashinde2036" target="_blank" rel="noopener">Medium</a>
-        <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <div class="contact-grid">
+        <div>
+          <h2>Let's talk.</h2>
+          <p class="lede">Open to APM, PM-1, AI PM and Founding PM roles across Bengaluru, Mumbai, Hyderabad, Pune or remote. If you are building something data-heavy I would love to hear about it, and if you are in Pune the coffee is on me.</p>
+          <p class="mail"><button type="button" id="copy" aria-describedby="copied"><span id="addr">adityashinde2070@gmail.com</span></button><span class="copied" id="copied" aria-live="polite"></span></p>
+          <div class="links">
+            <a class="btn solid" href="mailto:adityashinde2070@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/aditya-shinde-271700205/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/Aditya-S09" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://medium.com/@adityashinde2036" target="_blank" rel="noopener">Medium</a>
+            <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </div>
+        <div class="contact-art" aria-hidden="true">
+          <img src="assets/ill/branch.webp" alt="" width="668" height="720" loading="lazy">
+        </div>
       </div>
-      <footer class="foot"><span>&copy; 2026 Aditya Shinde</span><span>Pune, India</span></footer>
+      <footer class="foot"><span>&copy; 2026 Aditya Shinde</span><span>Pune, India &middot; Open to relocate / remote</span></footer>
     </div>
   </section>
 
@@ -464,7 +484,6 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
 
 <script>
 (function(){
-  // Copy email: only say "Copied" when it really copied; otherwise select the address so it can be copied by hand.
   var btn=document.getElementById('copy'),out=document.getElementById('copied'),addr=document.getElementById('addr');
   var timer;
   function say(msg,isErr){
@@ -487,12 +506,10 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
     }else{fail();}
   });}
 
-  // Links that open a new tab say so to screen readers.
   document.querySelectorAll('a[target="_blank"]').forEach(function(a){
     var s=document.createElement('span');s.className='sr-only';s.textContent=' (opens in a new tab)';a.appendChild(s);
   });
 
-  // Mark the nav link for the section in view; clear it in sections the nav doesn't list.
   var navLinks=[].slice.call(document.querySelectorAll('.topnav a[href^="#"]'));
   var targets=navLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
   var ticking=false;
@@ -503,7 +520,6 @@ h2.hd{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:1.6rem;}
       if(!el)return;var r=el.getBoundingClientRect();
       if(r.top<=line&&r.bottom>line)current=i;
     });
-    // at the very bottom the last section may never reach the line
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)current=navLinks.length-1;
     navLinks.forEach(function(a,i){if(i===current)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
