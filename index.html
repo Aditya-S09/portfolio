@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aditya Shinde | AI Product Manager</title>
-<meta name="description" content="Aditya Shinde is an AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM 0-to-1 to 5 paid clients in 2 months and rebuilt an ML engine from 45% to 83%.">
+<meta name="description" content="Aditya Shinde is an AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM 0-to-1 in 2 months (5 paid clients in 4 months) and rebuilt an ML engine from 45% to 83%.">
 <meta property="og:title" content="Aditya Shinde | AI Product Manager">
-<meta property="og:description" content="AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM from zero to 5 paid clients in 2 months, lifted ML match accuracy from 45% to 83%.">
+<meta property="og:description" content="AI Product Manager for data-heavy B2B SaaS. Doubled LCA revenue in 8 months, launched CBAM 0-to-1 in 2 months (5 paid clients in 4 months) and lifted ML match accuracy from 45% to 83%.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aditya-s09.github.io/portfolio/">
 <meta property="og:image" content="https://aditya-s09.github.io/portfolio/assets/og-card.png">
@@ -159,9 +159,14 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
 .feature-spread{display:grid;grid-template-columns:270px 1fr;gap:clamp(1.6rem,3.5vw,3rem);align-items:center;
   padding:clamp(1.8rem,3.4vw,2.5rem) 0;
   background:transparent;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+.feature-spread + .feature-spread{border-top:0;}
 .feature-art{display:flex;flex-direction:column;align-items:center;}
 .feature-art img{width:100%;max-width:240px;height:auto;mix-blend-mode:multiply;}
 .feature-art figcaption{margin-top:.6rem;font-size:.82rem;color:var(--soft);font-style:italic;text-align:center;}
+.feature-ledger{width:100%;border-top:1px solid var(--ink);}
+.feature-ledger div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--rule);}
+.feature-ledger b{font-family:var(--serif);font-size:1.35rem;font-weight:400;font-variant-numeric:tabular-nums;}
+.feature-ledger span{font-size:.84rem;color:var(--soft);text-align:right;}
 .feature-body .k{font-size:.82rem;color:var(--cherry);font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.45rem;}
 .feature-body h3{font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:.65rem;}
 .feature-body .r{font-family:var(--serif);font-size:1.18rem;line-height:1.32;max-width:50ch;margin-bottom:.85rem;}
@@ -169,8 +174,9 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
 .feature-body p.desc{font-size:.98rem;color:var(--soft);max-width:60ch;}
 .feature-body .cta-row{margin-top:1.15rem;}
 @media (max-width:780px){
-  .feature-spread{grid-template-columns:1fr;padding:1.5rem 1.1rem;}
+  .feature-spread{grid-template-columns:1fr;padding:1.5rem 0;}
   .feature-art{order:2;max-width:200px;}
+  .feature-ledger{order:2;}
 }
 
 .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;border-top:1px solid var(--ink);padding-top:1.8rem;}
@@ -281,7 +287,7 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
       <div class="metrics">
         <a class="metric" href="#win-lca"><b>2<span class="sym">&times;</span></b><span>LCA platform revenue in 8 months</span></a>
         <a class="metric" href="#win-engine"><b>45&rarr;83%</b><span>ML match accuracy (consultant-accepted Top-3)</span></a>
-        <a class="metric" href="#win-cbam"><b>0&rarr;5</b><span>Paid enterprise clients on CBAM in 2 months</span></a>
+        <a class="metric" href="#win-cbam"><b>0&rarr;5</b><span>Paid CBAM clients within 4 months of launch</span></a>
         <a class="metric" href="#win-engine"><b>3&ndash;4d&rarr;&lt;1d</b><span>Client onboarding turnaround after rebuild</span></a>
       </div>
     </div>
@@ -308,9 +314,10 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
           <p>Owned the end-to-end rebuild of a fragile codebase and deferred plugin integrations to put calculation accuracy first. Error complaints dropped to zero, revenue doubled in 8 months with 100% retention and enterprise accounts signed in the UAE, India and the UK.</p>
         </div>
         <div class="win-cell" id="win-cbam">
-          <div class="win-top"><span class="win-num">0&rarr;5</span><span class="win-tag">Paid enterprise clients</span></div>
+          <div class="win-top"><span class="win-num">0&rarr;5</span><span class="win-tag">Paid clients in 4 months</span></div>
           <h4>Launched CBAM compliance 0-to-1 in 2 months</h4>
-          <p>Surfaced EU carbon-border compliance urgency with exporters at GreenCo, sized the market and paused predictive analytics to ship the MVP in two months. Signed paid clients within a month of launch, including an existing LCA cross-sell.</p>
+          <p>Surfaced EU carbon-border compliance urgency with exporters at GreenCo, sized the market and paused predictive analytics to ship the MVP in two months. Signed the first paid client within a month of launch and scaled to five paid clients across aluminium, steel and consulting in four months.</p>
+          <a class="go" href="cases/cbam-launch.html">Read the full 0-to-1 case study &rarr;</a>
         </div>
         <div class="win-cell" id="win-engine">
           <div class="win-top"><span class="win-num">45&rarr;83%</span><span class="win-tag">Match accuracy</span></div>
@@ -347,6 +354,22 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
           <p class="desc">Covers the root-cause audit, why we rejected a billion-parameter LLM for scope compartmentalization + pgvector, our held-out evaluation split across 70k+ expert-mapped entries, what still breaks on the remaining 17% and two architectural calls I would change in hindsight.</p>
           <div class="cta-row">
             <a class="btn solid" href="cases/emission-factor-engine.html">Read the full case study &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-spread">
+        <figure class="feature-art">
+          <img src="assets/ill/case-cbam.webp" alt="Engraving of stacked aluminium and steel ingots, a customs ledger, wax-seal stamp and factory gear" width="760" height="447" loading="lazy">
+          <figcaption>BOM to process chain &amp; 10-year cost</figcaption>
+        </figure>
+        <div class="feature-body">
+          <p class="k">Shipped product deep dive &middot; 0-to-1 B2B compliance</p>
+          <h3>Launching a 0-to-1 CBAM compliance platform</h3>
+          <p class="r">Turned 100+ trade-floor conversations into an auditable EU/UK carbon-border product with <mark>five paid clients across aluminium, steel and consulting in 4 months</mark>.</p>
+          <p class="desc">Covers GreenCo and ChemExpo discovery, the MoSCoW cut to hit quarterly filing deadlines, the four-step BOM-to-process-chain workflow with live 10-year EU certificate cost exposure, our first LCA cross-sell and what I would change on UI craft.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="cases/cbam-launch.html">Read the full case study &rarr;</a>
           </div>
         </div>
       </article>
