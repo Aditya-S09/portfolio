@@ -192,7 +192,7 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
 .concept .out a{font-weight:600;font-size:.92rem;}
 @media (max-width:740px){.concept-grid{grid-template-columns:1fr;gap:2.2rem;}}
 
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid var(--ink);padding-top:1.4rem;}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;border-top:1px solid var(--ink);padding-top:1.4rem;}
 .more .m .k{font-size:.8rem;color:var(--brown);font-weight:600;margin-bottom:.35rem;}
 .more .m h3{font-size:1.22rem;margin-bottom:.4rem;}
 .more .m p{font-size:.93rem;color:var(--soft);}
@@ -271,7 +271,7 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
         <div>
           <h1>Aditya Shinde</h1>
           <p class="pitch">AI Product Manager for data-heavy B2B SaaS.</p>
-          <p class="lede">1+ year in product at <b>Karbunwise</b> and 1.5+ years in ML engineering. Doubled LCA platform revenue in 8 months, launched CBAM 0-to-1 to 5 paid clients and lifted emission-factor match accuracy from 45% to 83%.</p>
+          <p class="lede">1+ year shipping B2B climate-tech products at <b>Karbunwise</b> and 1.5+ years building production ML systems. I turn ambiguous regulatory and data bottlenecks into shipped software.</p>
           <div class="actions">
             <a class="btn solid" href="mailto:adityashinde2070@gmail.com">Email me</a>
             <a class="btn" href="assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -309,24 +309,24 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
 
       <div class="wins-grid">
         <div class="win-cell" id="win-lca">
-          <div class="win-top"><span class="win-num">2<span class="sym">&times;</span></span><span class="win-tag">Revenue in 8 months</span></div>
-          <h4>Revamped the LCA platform</h4>
-          <p>Owned the end-to-end rebuild of a fragile codebase and deferred plugin integrations to put calculation accuracy first. Error complaints dropped to zero, revenue doubled in 8 months with 100% retention and enterprise accounts signed in the UAE, India and the UK.</p>
+          <div class="win-top"><span class="win-tag">LCA Platform &middot; Rebuild</span></div>
+          <h4>Put calculation trust ahead of integrations</h4>
+          <p>Owned the end-to-end rebuild of a fragile codebase and deferred plugin integrations to fix core calculation accuracy first. Error complaints dropped to zero with 100% client retention across enterprise accounts in the UAE, India and the UK.</p>
         </div>
         <div class="win-cell" id="win-cbam">
-          <div class="win-top"><span class="win-num">0&rarr;5</span><span class="win-tag">Paid clients in 4 months</span></div>
-          <h4>Launched CBAM compliance 0-to-1 in 2 months</h4>
-          <p>Surfaced EU carbon-border compliance urgency with exporters at GreenCo, sized the market and paused predictive analytics to ship the MVP in two months. Signed the first paid client within a month of launch and scaled to five paid clients across aluminium, steel and consulting in four months.</p>
+          <div class="win-top"><span class="win-tag">CBAM &middot; 0-to-1 Launch</span></div>
+          <h4>Shipped an auditable EU compliance MVP in 2 months</h4>
+          <p>Surfaced carbon-border urgency with exporters at GreenCo, paused predictive analytics via MoSCoW scoping and shipped a transparent BOM-to-process-chain workflow adopted by aluminium, steel and consulting clients.</p>
           <a class="go" href="cases/cbam-launch.html">Read the full 0-to-1 case study &rarr;</a>
         </div>
         <div class="win-cell" id="win-engine">
-          <div class="win-top"><span class="win-num">45&rarr;83%</span><span class="win-tag">Match accuracy</span></div>
-          <h4>Rebuilt the emission-factor engine</h4>
-          <p>Replaced flat fuzzy search over 200k+ factors with scope-compartmentalized retrieval, a domain knowledge base and pgvector search, cutting onboarding from 3&ndash;4 days to under 1 day.</p>
+          <div class="win-top"><span class="win-tag">Semantic ML &middot; Retrieval</span></div>
+          <h4>Rebuilt the emission-factor matching engine</h4>
+          <p>Replaced flat fuzzy search over 200k+ factors with Scope 1/2/3 compartmentalization, a domain knowledge base and probabilistic pgvector routing, cutting lookup latency by more than half.</p>
           <a class="go" href="cases/emission-factor-engine.html">Read the full technical case study &rarr;</a>
         </div>
         <div class="win-cell" id="win-inbound">
-          <div class="win-top"><span class="win-num">+19%</span><span class="win-tag">Inbound PLG funnel</span></div>
+          <div class="win-top"><span class="win-tag">PLG &middot; Inbound Funnel</span></div>
           <h4>Opened the first self-serve inbound channel</h4>
           <p>Specced and shipped seven self-serve carbon calculators on a previously outbound-only funnel, generating 0 to 3&ndash;5 qualified demos a month and a 19% lift in active site users.</p>
         </div>
@@ -350,8 +350,8 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
         <div class="feature-body">
           <p class="k">Shipped product deep dive &middot; AI / Semantic retrieval</p>
           <h3>Rebuilding the emission-factor engine</h3>
-          <p class="r">Eliminated forced-tag hallucination and Scope 1/2/3 leakage to lift <mark>consultant-accepted Top-3 accuracy from 45% to 83%</mark>.</p>
-          <p class="desc">Covers the root-cause audit, why we rejected a billion-parameter LLM for scope compartmentalization + pgvector, our held-out evaluation split across 70k+ expert-mapped entries, what still breaks on the remaining 17% and two architectural calls I would change in hindsight.</p>
+          <p class="r">Why we <mark>rejected a billion-parameter LLM</mark> in favor of Scope 1/2/3 compartmentalization, a domain KB and pgvector routing.</p>
+          <p class="desc">Walks through the forced-tag and scope-leakage audit, the held-out evaluation split across 70k+ expert-mapped entries, what still breaks on the remaining 17% and two architectural calls I would change in hindsight.</p>
           <div class="cta-row">
             <a class="btn solid" href="cases/emission-factor-engine.html">Read the full case study &rarr;</a>
           </div>
@@ -366,40 +366,15 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
         <div class="feature-body">
           <p class="k">Shipped product deep dive &middot; 0-to-1 B2B compliance</p>
           <h3>Launching a 0-to-1 CBAM compliance platform</h3>
-          <p class="r">Turned 100+ trade-floor conversations into an auditable EU/UK carbon-border product with <mark>five paid clients across aluminium, steel and consulting in 4 months</mark>.</p>
-          <p class="desc">Covers GreenCo and ChemExpo discovery, the MoSCoW cut to hit quarterly filing deadlines, the four-step BOM-to-process-chain workflow with live 10-year EU certificate cost exposure, our first LCA cross-sell and what I would change on UI craft.</p>
+          <p class="r">Turning 100+ trade-floor interviews into a <mark>transparent BOM-to-process-chain MVP</mark> ahead of quarterly EU filing deadlines.</p>
+          <p class="desc">Covers GreenCo and ChemExpo discovery, the MoSCoW cut that deferred predictive analytics and a supplier portal, automated mass balance with 10-year EU certificate cost exposure, our first LCA cross-sell and what I would change on UI craft.</p>
           <div class="cta-row">
             <a class="btn solid" href="cases/cbam-launch.html">Read the full case study &rarr;</a>
           </div>
         </div>
       </article>
 
-      <p class="tier-label spaced">Product concepts &amp; PRDs</p>
-      <div class="concept-grid">
-        <article class="concept">
-          <div class="concept-plate">
-            <img src="assets/ill/case-procurement.webp" alt="Engraving of roped export crates" width="700" height="760" loading="lazy">
-          </div>
-          <p class="k">Product concept &middot; MVP scope</p>
-          <h3>Cross-border procurement platform</h3>
-          <p class="r">A competitive teardown of <mark>Flexport, Alibaba and Coupa</mark>, a five-stage journey map and a prioritised MVP.</p>
-          <p class="desc">US importers source from India over spreadsheets and WhatsApp with zero factory-floor audit trail. Isolated the unowned middle between PO and shipment and scoped shared PO collaboration, photo-verified milestones and customs-doc handoff.</p>
-          <p class="out"><a href="https://aditya-s09.github.io/Procurement_SaaS/" target="_blank" rel="noopener">Read the full case study</a></p>
-        </article>
-
-        <article class="concept">
-          <div class="concept-plate">
-            <img src="assets/ill/case-unnati.webp" alt="Engraving of a coin pot with a sprout" width="760" height="760" loading="lazy">
-          </div>
-          <p class="k">Product strategy &middot; PRD</p>
-          <h3>Unnati, savings for rural women</h3>
-          <p class="r">A full PRD with a go-to-market built on <mark>Self-Help-Group networks</mark> and a phased roadmap to micro-credit.</p>
-          <p class="desc">Designed as phygital rather than screen-first: voice-first local-language flows, goal-based savings jars, &#8377;20-a-day UPI AutoPay and digital gold, onboarded by local Sakhi agents with kirana stores as cash-in and cash-out points.</p>
-          <p class="out"><a href="https://aditya-s09.github.io/Unnati/" target="_blank" rel="noopener">Read the full strategy</a></p>
-        </article>
-      </div>
-
-      <p class="tier-label spaced">Research, writing &amp; registered design</p>
+      <p class="tier-label spaced">Research &amp; registered design</p>
       <div class="more">
         <div class="m">
           <p class="k">Research paper &middot; SSRN #7372438</p>
@@ -408,15 +383,9 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
           <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7372438" target="_blank" rel="noopener">Read on SSRN</a>
         </div>
         <div class="m">
-          <p class="k">Problem analysis &middot; Medium</p>
-          <h3>Quick commerce's quality crisis</h3>
-          <p>Root-cause breakdown of surging ten-minute delivery defects with three workflow redesigns across support triage, dark-store QC checkpoints and doorstep defect capture.</p>
-          <a href="https://medium.com/@adityashinde2036/the-5-000-cr-question-can-quick-commerce-fix-its-quality-crisis-before-its-too-late-a93e7e110f05" target="_blank" rel="noopener">Read the article</a>
-        </div>
-        <div class="m">
           <p class="k">Registered design &middot; YUKTI finalist</p>
           <h3>Coinic</h3>
-          <p>An investment-awareness product shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian Patent Office Design No.&nbsp;396590-001.</p>
+          <p>An investment-awareness product shortlisted for the final round of the government's YUKTI programme. Co-registrant on Indian Patent Office Design No.&nbsp;396590-001 (AI-Enabled Device for Stock Market Analysis).</p>
         </div>
       </div>
     </div>
@@ -462,7 +431,6 @@ h2.hd{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.4rem;}
           <ul>
             <li><b>Founder, EnB Cell IIITDM Kurnool</b><span>Grew it from zero to 500+ students and seeded the institute's first incubation centre. Represented it at the Global E-Summit 2023, IIT Kharagpur</span></li>
             <li><b>Founder, Yugaantar NGO</b><span>1,000+ trees planted with the District Collector, 950+ pilgrims served and &#8377;85K+ raised</span></li>
-            <li><b>Registered design, Indian Patent Office</b><span>AI-Enabled Device for Stock Market Analysis, No.&nbsp;396590-001</span></li>
           </ul>
         </div>
         <div class="certs">
