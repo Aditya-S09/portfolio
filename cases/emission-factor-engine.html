@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rebuilding the Emission-Factor Engine | Aditya Shinde</title>
+<meta name="description" content="How Aditya Shinde rebuilt Karbunwise's semantic emission-factor matching engine from 45% to 83% consultant-accepted Top-3 accuracy across 200k+ factors and cut onboarding from 3-4 days to under 1 day.">
+<meta name="theme-color" content="#ebe2d0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#ebe2d0;
+  --paper-deep:#e2d6c0;
+  --ink:#241d18;
+  --soft:#5f5348;
+  --rule:rgba(36,29,24,.22);
+  --rule-soft:rgba(36,29,24,.12);
+  --brown:#6a4128;
+  --cherry:#9f3a2b;
+  --serif:"Gloock","Bodoni 72","Didot",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:1.05rem;line-height:1.64;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.22  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+::selection{background:var(--ink);color:var(--paper);}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;}
+ul,ol{padding:0;list-style:none;}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;}
+a:hover{text-decoration-color:var(--cherry);text-decoration-thickness:2px;}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:3px;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;}
+p,li{text-wrap:pretty;}
+.num{font-variant-numeric:tabular-nums;}
+.sym{font-family:var(--sans);font-weight:500;font-size:.78em;margin-left:.04em;}
+
+.wrap{width:min(1080px,100% - 2.6rem);margin-inline:auto;position:relative;z-index:1;}
+.divider{width:min(1080px,100% - 2.6rem);margin:0 auto;height:1px;background:var(--rule);position:relative;z-index:1;}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(235,226,208,.86);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-bottom:1px solid var(--rule-soft);}
+.top .wrap{display:flex;align-items:center;gap:1rem;height:62px;}
+.wordmark{font-family:var(--serif);font-size:1.28rem;text-decoration:none;margin-right:auto;}
+.topnav{display:flex;gap:1.5rem;align-items:center;}
+.topnav a:not(.btn){color:var(--soft);font-weight:500;font-size:.96rem;text-decoration:none;}
+.topnav a:not(.btn):hover{color:var(--ink);}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem/1 var(--sans);
+  padding:.72rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);
+  background:transparent;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn.solid{background:var(--ink);color:var(--paper);}
+.btn.solid:hover{background:var(--brown);border-color:var(--brown);}
+.btn.sm{padding:.56rem .9rem;font-size:.88rem;}
+@media (max-width:720px){
+  .wordmark{font-size:1.12rem;}
+  .topnav{gap:.9rem;}
+  .topnav a.wide{display:none;}
+  .topnav a:not(.btn){font-size:.92rem;}
+}
+
+/* opening spread */
+.hero{padding:clamp(2.4rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);}
+.crumb{display:inline-block;font-size:.9rem;font-weight:600;color:var(--brown);text-decoration:none;margin-bottom:1.6rem;}
+.crumb:hover{color:var(--cherry);}
+.hero h1{font-size:clamp(2.5rem,5.8vw,4.4rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;}
+.standfirst{font-family:var(--serif);font-size:clamp(1.22rem,2.1vw,1.6rem);line-height:1.28;color:var(--ink);max-width:44ch;margin-top:1.3rem;}
+.colophon{margin-top:1.2rem;font-size:.93rem;color:var(--soft);}
+.colophon b{color:var(--ink);font-weight:600;}
+
+/* metric band */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:clamp(2.2rem,4vw,3rem);}
+.metric{border-top:2px solid var(--ink);padding-top:.9rem;}
+.metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.85rem,3.3vw,2.6rem);
+  display:block;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.metric span{display:block;margin-top:.5rem;font-size:.9rem;color:var(--soft);line-height:1.35;}
+@media (max-width:720px){.metrics{grid-template-columns:1fr 1fr;gap:1.3rem 1.1rem;}}
+
+/* asymmetrical editorial sections */
+.chapter{padding:clamp(2.6rem,5vw,3.8rem) 0;scroll-margin-top:76px;
+  display:grid;grid-template-columns:clamp(11rem,22vw,16.5rem) 1fr;gap:1.6rem clamp(2rem,4.5vw,4rem);align-items:start;}
+.chapter h2{font-size:clamp(1.55rem,2.7vw,2.05rem);line-height:1.12;}
+.chapter .side-note{margin-top:.7rem;font-size:.88rem;color:var(--soft);line-height:1.45;max-width:22ch;}
+.essay{max-width:64ch;}
+.essay p + p{margin-top:1.05rem;}
+.essay b{font-weight:600;}
+.essay em{font-style:italic;color:var(--cherry);}
+@media (max-width:820px){
+  .chapter{grid-template-columns:1fr;gap:1.1rem;}
+  .chapter .side-note{max-width:48ch;}
+}
+
+/* editorial two-column ledger */
+.ledger{margin-top:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;}
+.ledger-col{border-top:2px solid var(--ink);padding-top:1rem;}
+.ledger-col.muted{border-top:1px solid var(--rule);}
+.ledger-col .label{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brown);margin-bottom:.45rem;}
+.ledger-col.muted .label{color:var(--cherry);}
+.ledger-col h3{font-size:1.32rem;margin-bottom:.55rem;}
+.ledger-col p{font-size:.96rem;color:var(--soft);}
+.ledger-col ul{margin-top:.8rem;border-top:1px solid var(--rule-soft);}
+.ledger-col li{padding:.55rem 0;border-bottom:1px solid var(--rule-soft);font-size:.94rem;color:var(--ink);}
+@media (max-width:720px){.ledger{grid-template-columns:1fr;gap:1.8rem;}}
+
+/* typographic pipeline comparison */
+.pipeline{margin-top:2rem;border-top:2px solid var(--ink);}
+.track{display:grid;grid-template-columns:6.5rem 1fr;gap:1.4rem;padding:1.3rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.track-label{font-family:var(--serif);font-size:1.15rem;}
+.track.old .track-label{color:var(--cherry);}
+.chain{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem .6rem;font-size:.96rem;line-height:1.5;}
+.chain .node{font-weight:600;color:var(--ink);}
+.track.old .chain .node{color:var(--soft);font-weight:500;}
+.chain .sep{color:var(--cherry);font-weight:600;user-select:none;}
+.track .result{display:block;margin-top:.45rem;font-size:.9rem;color:var(--soft);}
+.track.old .result{color:var(--cherry);}
+@media (max-width:620px){.track{grid-template-columns:1fr;gap:.4rem;}}
+
+/* numbered build steps */
+.steps{margin-top:2.2rem;border-top:2px solid var(--ink);}
+.step{display:grid;grid-template-columns:3.2rem 1fr;gap:1.2rem;padding:1.25rem 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.step .n{font-family:var(--serif);font-size:1.55rem;color:var(--cherry);font-variant-numeric:tabular-nums;}
+.step h3{font-size:1.2rem;margin-bottom:.35rem;}
+.step p{font-size:.97rem;color:var(--soft);max-width:60ch;}
+
+/* book-style horizontal-rule tables */
+.specimen{margin-top:2.2rem;}
+.specimen-title{font-family:var(--serif);font-size:1.25rem;margin-bottom:.3rem;}
+.specimen-note{font-size:.88rem;color:var(--soft);margin-bottom:1rem;}
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:.94rem;min-width:520px;}
+th{text-align:left;font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--ink);}
+td{padding:.9rem 1rem .9rem 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink);}
+tr:last-child td{border-bottom:0;}
+.sample-id{font-weight:600;color:var(--ink);display:block;}
+.sample-ctx{font-size:.84rem;color:var(--soft);display:block;margin-top:.15rem;}
+.fail-note{color:var(--cherry);font-style:italic;display:block;margin-bottom:.25rem;font-size:.88rem;}
+.pass-note{color:var(--brown);font-weight:600;display:block;margin-bottom:.25rem;font-size:.88rem;}
+
+/* closing */
+.closing{padding:clamp(2.8rem,5vw,4.2rem) 0 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;}
+.closing h2{font-size:clamp(1.9rem,3.8vw,2.8rem);max-width:16ch;}
+.closing p{margin-top:.6rem;color:var(--soft);max-width:44ch;}
+.closing .actions{display:flex;flex-wrap:wrap;gap:.65rem;}
+.foot{padding:1.2rem 0 2.4rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--soft);font-size:.84rem;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">Aditya Shinde</a>
+    <nav class="topnav" aria-label="Case study navigation">
+      <a href="../index.html#cases">&larr; Portfolio</a>
+      <a class="wide" href="#tradeoffs">Trade-offs</a>
+      <a class="wide" href="#shipped">What shipped</a>
+      <a class="wide" href="#evaluation">Evaluation</a>
+      <a class="wide" href="#retrospective">Retrospective</a>
+      <a class="btn sm solid" href="../assets/Aditya_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <a class="crumb" href="../index.html#work">&larr; Back to Karbunwise</a>
+      <h1>Rebuilding the emission-factor engine</h1>
+      <p class="standfirst">How we replaced a flat fuzzy-matching script over 200,000+ emission factors with scope-compartmentalized retrieval, a domain knowledge base and pgvector search.</p>
+      <p class="colophon"><b>Karbunwise</b> &middot; Held-out evaluation across 70k+ expert-mapped entries</p>
+
+      <div class="metrics">
+        <div class="metric"><b>45&rarr;83%</b><span>Consultant-accepted Top-3 match accuracy</span></div>
+        <div class="metric"><b>3&ndash;4d&rarr;&lt;1d</b><span>Manual onboarding and review turnaround</span></div>
+        <div class="metric"><b>200k<span class="sym">+</span></b><span>Emission factors partitioned by GHG scope</span></div>
+        <div class="metric"><b>&gt;50%</b><span>Reduction in search time via scoped pgvector</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="context">
+    <div>
+      <h2>The bottleneck</h2>
+      <p class="side-note">Every new client onboarding stalled for 3 to 4 days before anyone saw a carbon footprint.</p>
+    </div>
+    <div class="essay">
+      <p>In carbon accounting, every material, utility bill or procurement line from a client has to map to a published emission factor that converts physical activity into CO<sub>2</sub>e. Before this rebuild, our platform ran simple fuzzy text matching across a flat dump of over 200,000 emission factors.</p>
+      <p>Client files came straight out of ERPs: ambiguous, raw and unfiltered. More than half of uploaded rows came back wrongly matched and many were left blank. Because consultants could not trust even the rows that looked matched, they spent <b>3 to 4 full days per onboarding</b> remapping and cross-checking every entry by hand.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="discovery">
+    <div>
+      <h2>What was actually broken</h2>
+      <p class="side-note">We could not ask enterprise clients to clean their ERPs, so the fix had to happen inside our pipeline.</p>
+    </div>
+    <div class="essay">
+      <p>My mandate was to lift accuracy without changing what clients uploaded. Organizational files arrived full of terse internal part codes and shop-floor shorthand, while our 200k+ emission-factor database sat as one vast, unpartitioned table.</p>
+      <p>Interviewing our sustainability consultants and auditing the preprocessing pipeline exposed two bugs that compounded each other:</p>
+      <div class="ledger">
+        <div class="ledger-col muted">
+          <p class="label">Root cause 1</p>
+          <h3>Interclass scope leakage</h3>
+          <p>With all 200k+ factors in one flat pool, fuzzy search routinely matched Scope 1 operational entries to Scope 3 purchased-goods factors (and vice versa). Textually close hits were still wrong under GHG Protocol rules.</p>
+        </div>
+        <div class="ledger-col muted">
+          <p class="label">Root cause 2</p>
+          <h3>Forced 5-tag hallucination</h3>
+          <p>The legacy flow forced the preprocessor to generate five mandatory tags for every row. On short, cryptic inputs, it invented generic keywords that pulled irrelevant matches from across the entire database.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="tradeoffs">
+    <div>
+      <h2>The key trade-off</h2>
+      <p class="side-note">Bigger models do not fix an unstructured database.</p>
+    </div>
+    <div class="essay">
+      <p>My first thought was to bring in a large open-source LLM with billions of parameters to infer the right emission factor directly. After weighing inference cost and domain reliability, we killed that idea and invested in structuring the data layer instead.</p>
+      <div class="ledger">
+        <div class="ledger-col muted">
+          <p class="label">Considered &amp; rejected</p>
+          <h3>Large open-source LLM</h3>
+          <ul>
+            <li>High compute cost across large multi-thousand-row client uploads.</li>
+            <li>Weak niche grounding across Scope 1, 2 and 3 accounting boundaries.</li>
+            <li>Hard to explain or debug mismatches when consultants audited a client file.</li>
+          </ul>
+        </div>
+        <div class="ledger-col">
+          <p class="label">Built instead</p>
+          <h3>Scoped KB + pgvector</h3>
+          <ul>
+            <li>Enforces Scope 1, 2 and 3 boundaries before retrieval even runs.</li>
+            <li>Grounds embeddings in domain vocabulary and client industry context.</li>
+            <li>Cuts lookup latency by more than half at a fraction of LLM compute cost.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="shipped">
+    <div>
+      <h2>What we shipped</h2>
+      <p class="side-note">Five structural changes that cut search latency in half and lifted accuracy to 83%.</p>
+    </div>
+    <div class="essay">
+      <p>Because production screens are covered by NDA, here is the exact retrieval shift we built with engineering, from raw upload to verified match.</p>
+
+      <div class="pipeline" aria-label="Before and after retrieval pipeline">
+        <div class="track old">
+          <div class="track-label">Before</div>
+          <div>
+            <div class="chain">
+              <span class="node">Raw ERP row</span><span class="sep">&rarr;</span>
+              <span class="node">Forced 5-tag generator</span><span class="sep">&rarr;</span>
+              <span class="node">Flat fuzzy scan (200k+ factors)</span>
+            </div>
+            <span class="result">45% accuracy &middot; Scope 1/2/3 leakage &middot; 3&ndash;4 days manual remapping</span>
+          </div>
+        </div>
+        <div class="track">
+          <div class="track-label">After</div>
+          <div>
+            <div class="chain">
+              <span class="node">Raw row + client industry</span><span class="sep">&rarr;</span>
+              <span class="node">Domain KB embeddings</span><span class="sep">&rarr;</span>
+              <span class="node">Probabilistic Scope 1/2/3 router</span><span class="sep">&rarr;</span>
+              <span class="node">Scoped pgvector search</span>
+            </div>
+            <span class="result">83% accuracy &middot; &gt;50% faster lookup &middot; onboarding cut to under 1 day</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <div>
+            <h3>Dropped the mandatory 5-tag rule</h3>
+            <p>Stopped forcing five tags onto short, ambiguous entries so hallucinated keywords stopped poisoning downstream search.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <div>
+            <h3>Compartmentalized 200k+ factors by scope</h3>
+            <p>Mapped database entries across Scope 1, 2 and 3 categories, explicitly indexing overlapping factors that legitimately apply across more than one scope so retrieval stopped crossing class boundaries.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <div>
+            <h3>Built a domain knowledge base for tag generation</h3>
+            <p>Structured domain terminology and prior internal mapping patterns into a separate knowledge base so tag generation reflected real industrial vocabulary. The 70k+ expert-mapped benchmark set was kept strictly out of this knowledge base for clean evaluation.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <div>
+            <h3>Added client-industry context before embedding</h3>
+            <p>Attached the client's industry vertical to each row before generating embeddings, disambiguating identical shop-floor terms across different manufacturing sectors.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">05</div>
+          <div>
+            <h3>Probabilistic scope routing with pgvector</h3>
+            <p>Stored factor embeddings in PostgreSQL with pgvector. Each incoming row is first routed probabilistically to its likely scope compartment and searched only inside that slice, cutting search time by more than half.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <h3 class="specimen-title">How the same cryptic row behaves</h3>
+        <p class="specimen-note">Synthetic NDA-safe examples illustrating the failure mode and fix.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">Synthetic input</th>
+                <th style="width:38%;">Legacy fuzzy flow</th>
+                <th style="width:38%;">Shipped pgvector flow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="sample-id">Item #X-402</span><span class="sample-ctx">Specialty chemicals client</span></td>
+                <td><span class="fail-note">Interclass mismatch</span>Forced 5-tagger pads the code with generic words; flat scan pulls an unrelated Scope 3 consumer factor or leaves it blank.</td>
+                <td><span class="pass-note">Grounded Scope 3 match</span>Industry context + domain KB maps the pattern to chemical feedstock; router searches only the purchased-goods compartment.</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">12mm Slit Coil</span><span class="sample-ctx">Steel fabrication client</span></td>
+                <td><span class="fail-note">Wrong scope &amp; unit</span>String overlap hits an unrelated Scope 1 process or fuel entry across the 200k+ dump; consultant remaps by hand.</td>
+                <td><span class="pass-note">Scoped metals match</span>Vertical context resolves cold-rolled steel coil; pgvector searches inside the Scope 3 metals slice in under half the time.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="evaluation">
+    <div>
+      <h2>Evaluation &amp; error breakdown</h2>
+      <p class="side-note">How 45% to 83% was scored, what failed before and where the engine still hits a ceiling.</p>
+    </div>
+    <div class="essay">
+      <p>To prevent data leakage, the <b>70k+ expert-mapped entries were used strictly as a held-out test set</b>, never to train the model or populate the knowledge base. We also validated live outputs across thousands of new client rows during onboarding.</p>
+
+      <div class="specimen" style="margin-top:1.4rem;">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30%;">Evaluation dimension</th>
+                <th style="width:70%;">Methodology &amp; observed result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="sample-id">Accuracy definition</span></td>
+                <td>Correct matches divided by total matched rows, scored as <b>consultant-accepted Top-3</b> (whether the verified emission factor appeared in the engine's top-3 candidates and passed consultant review).</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">Held-out benchmark</span></td>
+                <td>70k+ expert-mapped entries kept completely separate from KB construction, plus live validation on thousands of new client entries. Accuracy rose from <b>45% to 83%</b>.</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">Legacy 55% failure split</span></td>
+                <td>Roughly <b>10&ndash;15%</b> interclass Scope 1/2/3 leaks, <b>5&ndash;10%</b> blank/unmatched rows and the remaining <b>30&ndash;40%</b> wrong matches within or across categories.</td>
+              </tr>
+              <tr>
+                <td><span class="sample-id">What breaks on the remaining 17%</span></td>
+                <td>Highly ambiguous ERP shorthand where even human consultants have to call the client to clarify what the line item represents, alongside edge cases where nuanced consultant judgment still outperforms automated retrieval.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap chapter" id="retrospective">
+    <div>
+      <h2>Outcome &amp; hindsight</h2>
+      <p class="side-note">Two architectural and UX calls I would change if building this again.</p>
+    </div>
+    <div class="essay">
+      <p>With accuracy at <b>83%</b>, client onboarding dropped from <b>3&ndash;4 days of manual mapping to under 1 day</b>, and both consultants and clients reported far less review friction because matched outputs were finally credible.</p>
+      <p>Looking back, two decisions would change:</p>
+      <div class="ledger">
+        <div class="ledger-col">
+          <p class="label">Architecture</p>
+          <h3>Revamp the schema from scratch</h3>
+          <p>To ship fast, we adapted existing database tables around the legacy flow. Because new third-party emission-factor databases keep arriving, redesigning the schema cleanly upfront would have made future ingestion plug-and-play.</p>
+        </div>
+        <div class="ledger-col">
+          <p class="label">Review UX</p>
+          <h3>Stream results chunk by chunk</h3>
+          <p>In our shipped flow, consultants wait for the entire file to finish matching before anything renders. Streaming completed chunks progressively would let users review finished rows in parallel while the rest of the file processes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="wrap">
+    <div class="closing">
+      <div>
+        <h2>Want to go deeper on this?</h2>
+        <p>Happy to walk through the evaluation setup, scope taxonomy or engineering trade-offs in a conversation.</p>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#cases">All case studies</a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>&copy; 2026 Aditya Shinde</span>
+      <span><a href="../index.html">Back to portfolio</a></span>
+    </footer>
+  </section>
+</main>
+
+</body>
+</html>
